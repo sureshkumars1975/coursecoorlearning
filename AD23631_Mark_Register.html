@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AD23631 course mark register</title>
-<meta name="claude:search" content="Course mark register for AD23631 Data Privacy and Security. Five faculty, the HOD and an admin register, are verified by the coordinator and log in separately; everyone verified can see all classes and download the consolidated marks, and faculty edit only their own class. Faculty log in to upload student lists and CAT and quiz marks from Excel. A General tab holds the shared syllabus, lesson plan, notes of lesson and course materials, which all faculty can add to and the coordinator can lock or hide. Navy and gold, with a 3D padlock login page and a 3D upload map. Also known as an internal marks portal or course coordination app.">
+<meta name="claude:search" content="Course mark register for AD23631 Data Privacy and Security. Five faculty, the HOD and an admin register, are verified by the coordinator and log in separately; everyone verified can see all classes and download the consolidated marks, faculty edit only their own class, and the HOD and admin can open and edit any class. A General tab holds the shared syllabus, lesson plan, notes of lesson and course materials, which faculty can add to. Result analysis shows pass percentages and mark ranges; Mini projects holds batches and review marks. Navy and gold, with 3D scenes. Also known as an internal marks portal or course coordination app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
 <style>
@@ -52,10 +52,12 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.08}h2{font-size:26px}h3{font-siz
 #map{height:clamp(300px,44vw,470px);background:var(--deep);margin:0 calc(50% - 50vw);touch-action:pan-y;cursor:grab}#map canvas{display:block}
 .tall{max-height:78vh;overflow:auto;scroll-padding:80px 0 0 150px}.tall th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px var(--line)}.tall tr>:first-child{position:sticky;left:0;z-index:1}.tall th:first-child{z-index:3}
 .table{font-size:16px;font-variant-numeric:tabular-nums}.table th{color:var(--navy);vertical-align:bottom}.num{text-align:right}
-.mk{width:68px;min-height:44px;text-align:right;border:1px solid #a9b2c8;border-radius:5px;padding:4px 8px;font-size:16px;background:#fff;color:var(--ink)}.mk.bad{border:2px solid #b3261e;background:#fff0ee}
+.mk{width:68px;min-height:44px;text-align:right;border:1px solid #a9b2c8;border-radius:5px;padding:4px 8px;font-size:16px;background:#fff;color:var(--ink)}.mk0{width:76px;min-height:44px;text-align:right;border:1px solid #a9b2c8;border-radius:5px;padding:4px 8px;font-size:16px;background:#fff;color:var(--ink)}.mk.bad,.mk0.bad{border:2px solid #b3261e;background:#fff0ee}
 .ass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .ass>div{background:#fff;padding:14px}.ass strong{font-size:19px;color:var(--navy)}.ass .btn{width:100%;margin-top:8px}
 .meter{height:7px;background:#e3e7f0;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--gold)}.meter i.full{background:#2a7d5f}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;border:1px solid var(--line);margin-bottom:16px}.kp div{box-shadow:0 0 0 1px var(--line);padding:14px}.kp strong{display:block;font:700 26px Cambria,Caladea,Georgia,serif;color:var(--navy)}
+.hb{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0}.hb i{height:18px;background:#e3e7f0}.hb b{display:block;height:100%;background:var(--navy)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .sub{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}.sub [aria-pressed=true]{background:var(--navy);color:#fff}
 .form-switch{min-height:44px;display:flex;align-items:center;gap:10px}.form-switch input{width:44px!important;height:24px;margin-top:0!important}
@@ -88,13 +90,14 @@ else{
 const STAFF=['s1','s2','s3','s4','s5'];            // s1 is the course coordinator
 const OFFICE={hod:'HOD',admin:'Admin'},ACCOUNTS=[...STAFF,...Object.keys(OFFICE)]; // office accounts have no class of their own
 const isOffice=id=>id in OFFICE,seesAll=()=>!!me,manages=()=>me==='s1'||me==='admin',seesHidden=()=>manages()||isOffice(me); // everyone logged in sees and downloads all classes; verify logins and change settings; see General pages hidden from faculty
-const DEFAULTS={names:['Dr. Suresh Kumar S','Mr. Rajesh T','Mrs. Kiruthika S','Ms. Santha N','Ms. Amreetha S'],catMax:75,quizMax:10,catW:75,quizW:25,v:2};
+const DEFAULTS={names:['Dr. Suresh Kumar S','Mr. Rajesh T','Mrs. Kiruthika S','Ms. Santha N','Ms. Amreetha S'],catMax:75,quizMax:10,catW:75,quizW:25,passPct:50,projMax:100,v:2};
 const TESTS=['CAT1','CAT2','Quiz1','Quiz2','Quiz3','Quiz4','Quiz5'];
-const S={config:{...DEFAULTS},accounts:{},classes:{},general:{},notes:{}};
+const S={config:{...DEFAULTS},accounts:{},classes:{},general:{},notes:{},projects:{}};
 const GEN=[['syllabus','Syllabus'],['plan','Lesson plan'],['notes','Notes of lesson'],['material','Subject content']]; // shared pages of the General tab
 let me=null,tab='',mode='',DB=null,gate='login',undoFn=null,report='';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const copy=o=>JSON.parse(JSON.stringify(o));
+let workCls='s1';const wid=()=>isOffice(me)?workCls:me; // the class being worked on: the HOD and admin choose one, faculty always have their own
 const nm=id=>isOffice(id)?(S.config[id]?`${S.config[id]} (${OFFICE[id]})`:OFFICE[id]):S.config.names[STAFF.indexOf(id)]||id;
 const cls=id=>S.classes[id]||{section:'',students:[]};
 const maxOf=i=>i<2?S.config.catMax:S.config.quizMax;
@@ -102,7 +105,7 @@ const r1=n=>Math.round(n*10)/10;
 
 /* ---------- Storage: shared database when hosted, this browser otherwise ---------- */
 const KEY='ad23631-register-v1',pending={},chain={};
-function local(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S.config,d.config);S.accounts=d.accounts||{};S.classes=d.classes||{};S.general=d.general||{};S.notes=d.notes||{};
+function local(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S.config,d.config);S.accounts=d.accounts||{};S.classes=d.classes||{};S.general=d.general||{};S.notes=d.notes||{};S.projects=d.projects||{};
   // settings saved before CAT became 75: move the old default of 100, unless a higher mark is already entered
   if(d.config&&!d.config.v&&S.config.catMax===100&&!Object.values(S.classes).some(c=>c.students.some(s=>s.m.slice(0,2).some(m=>m>75))))S.config.catMax=75}catch(e){}}
 function put(kind,id,val){                          // val null = delete
@@ -112,10 +115,10 @@ function put(kind,id,val){                          // val null = delete
   return chain[p]=(chain[p]||Promise.resolve()).then(()=>data?DB.doc(p).set(data):DB.doc(p).delete()).then(()=>true,e=>{toast('Not saved. You may have view-only access to this register. Reload and try again.');return false}).finally(()=>pending[p]--);
 }
 function openShared(){
-  let left=5,done=false;const seen={};
+  let left=6,done=false;const seen={};
   const fail=()=>{if(!done){done=true;offline()}};
   const timer=setTimeout(fail,12000);
-  for(const kind of ['config','accounts','classes','general','notes'])DB.collection(kind).onSnapshot(q=>{
+  for(const kind of ['config','accounts','classes','general','notes','projects'])DB.collection(kind).onSnapshot(q=>{
     let ch=false;
     if(kind==='config'){const d=q.docs.find(x=>x.id==='course');if(d&&!pending['config/course']){const n={...DEFAULTS,...copy(d.data())};if(JSON.stringify(n)!==JSON.stringify(S.config)){S.config=n;ch=true}}}
     else{const next={};q.docs.forEach(d=>next[d.id]=copy(d.data()));
@@ -189,7 +192,7 @@ $(document).on('submit','#gf',async e=>{
   }finally{busy=false}
 });
 function logout(){me=null;try{sessionStorage.removeItem(KEY)}catch(e){}gate='login';hideToast();drawGate()}
-function enter(){noteEd=null;sylEd=false;noteOpen.clear();tab=seesHidden()?'over':'marks';report='';$('#door').hide();stop3d();$('#app').prop('hidden',false);draw()}
+function enter(){workCls='s1';noteEd=null;sylEd=false;noteOpen.clear();aCls=pCls=null;tab=seesHidden()?'over':'marks';report='';$('#door').hide();stop3d();$('#app').prop('hidden',false);draw()}
 
 /* ---------- Marks arithmetic ---------- */
 const has=v=>v!==null&&v!==undefined&&v!=='';
@@ -202,11 +205,11 @@ function parseMark(v,i,c=S.config){if(!has(v)||String(v).trim()==='')return null
 /* ---------- Screens ---------- */
 function draw(){
   stop3d();$('#who').text(nm(me)+(me==='s1'?' (coordinator)':''));
-  const T=me==='s1'?[['over','Overview'],['verify','Verify faculty'],['students','My students'],['marks','My marks'],['all','All marks'],['files','Faculty files'],['general','General'],['setup','Settings']]:isOffice(me)?[['over','Overview'],['all','All marks'],['files','Faculty files'],['general','General'],...(manages()?[['verify','Verify faculty'],['setup','Settings']]:[])]:[['students','My students'],['marks','My marks'],['over','Overview'],['all','All marks'],['files','Faculty files'],...(GEN.some(g=>shown(g[0]))?[['general','General']]:[])];
+  const T=me==='s1'?[['over','Overview'],['verify','Verify faculty'],['students','My students'],['marks','My marks'],['all','All marks'],['analysis','Result analysis'],['project','Mini projects'],['files','Faculty files'],['general','General'],['setup','Settings']]:isOffice(me)?[['over','Overview'],['students','Student lists'],['marks','Enter marks'],['all','All marks'],['analysis','Result analysis'],['project','Mini projects'],['files','Faculty files'],['general','General'],...(manages()?[['verify','Verify faculty'],['setup','Settings']]:[])]:[['students','My students'],['marks','My marks'],['over','Overview'],['all','All marks'],['analysis','Result analysis'],['project','Mini projects'],['files','Faculty files'],...(GEN.some(g=>shown(g[0]))?[['general','General']]:[])];
   if(!T.some(t=>t[0]===tab))tab=T[0][0]; // General was switched off while open
   const wait=ACCOUNTS.filter(i=>S.accounts[i]&&!S.accounts[i].verified).length;
   $('#tabs').html(T.map(([k,l])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${l}${k==='verify'&&wait?` (${wait})`:''}</button>`).join(''));
-  ({over,verify,students,marks,all,files,general,setup})[tab]();
+  ({over,verify,students,marks,all,analysis,project,files,general,setup})[tab]();
 }
 $(document).on('click','[data-tab]',function(){tab=this.dataset.tab;report='';noteEd=null;sylEd=false;draw();$('#tabs [aria-current]').trigger('focus')});
 const rep=()=>report?`<div class="alert alert-warning" id="rep" role="status">${esc(report)}</div>`:'';
@@ -217,41 +220,44 @@ function over(){
   $('#view').html(`<h1>${tot?`${pct}% of marks are in`:'No student lists uploaded yet'}</h1><p>${tot} students across ${STAFF.filter(i=>cls(i).students.length).length} of 5 classes. Each block rises as marks are entered; gold is in progress, green is complete. Drag to turn it.</p>
   <div id="map" role="img" aria-label="3D map of marks uploaded by each faculty member. The table below gives the same figures."></div>
   <div class="table-responsive mt-4"><table class="table"><thead><tr><th>Faculty</th><th class="num">Students</th>${TESTS.map(t=>`<th class="num">${t}</th>`).join('')}</tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length;return `<tr><td>${esc(nm(id))}${c.section?`<br><span class="small-note">${esc(c.section)}</span>`:''}</td><td class="num">${n}</td>${TESTS.map((_,k)=>`<td class="num">${n?filled(c,k)+'/'+n:'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
-  <h2 class="mt-4">Excel database</h2><p>One workbook with every student, mark and course setting. Passwords and the General pages are not included.</p><div class="acts"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button><button class="btn btn-navy" data-act="backup">Download database (.xlsx)</button>${manages()?'<button class="btn btn-line" data-up="restore">Restore from database file</button>':''}</div><div class="mt-3">${rep()}</div>`);
+  <h2 class="mt-4">Excel database</h2><p>One workbook with every student, mark and course setting. Mini projects are included; passwords and the General pages are not.</p><div class="acts"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button><button class="btn btn-navy" data-act="backup">Download database (.xlsx)</button>${manages()?'<button class="btn btn-line" data-up="restore">Restore from database file</button>':''}</div><div class="mt-3">${rep()}</div>`);
   mapScene();
 }
 function verify(){
-  $('#view').html(`<h1>Verify faculty</h1><p>Faculty, the HOD and the admin can log in only after you verify the registration. Everyone you verify can see and download the marks of every class, so check with the person first.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Status</th><th>Action</th></tr></thead><tbody>${ACCOUNTS.map(id=>{const a=S.accounts[id];return `<tr><td>${esc(nm(id))}</td><td>${!a?'Not registered':a.verified?'Verified':'<strong>Waiting for you</strong>'}</td><td>${!a||id==='s1'||id===me?'':`<div class="acts">${a.verified?'':`<button class="btn btn-gold" data-verify="${id}">Verify</button>`}<button class="btn btn-line" data-reset="${id}">${a.verified?'Reset login':'Reject'}</button></div>`}</td></tr>`}).join('')}</tbody></table></div><p class="small-note">If someone forgets a password, reset the login and ask them to register again. Their students and marks are kept.</p>`);
+  $('#view').html(`<h1>Verify faculty</h1><p>Faculty, the HOD and the admin can log in only after you verify the registration. Everyone you verify can see and download the marks of every class. The HOD and admin can also change any class. Check with the person first.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Status</th><th>Action</th></tr></thead><tbody>${ACCOUNTS.map(id=>{const a=S.accounts[id];return `<tr><td>${esc(nm(id))}</td><td>${!a?'Not registered':a.verified?'Verified':'<strong>Waiting for you</strong>'}</td><td>${!a||id==='s1'||id===me?'':`<div class="acts">${a.verified?'':`<button class="btn btn-gold" data-verify="${id}">Verify</button>`}<button class="btn btn-line" data-reset="${id}">${a.verified?'Reset login':'Reject'}</button></div>`}</td></tr>`}).join('')}</tbody></table></div><p class="small-note">If someone forgets a password, reset the login and ask them to register again. Their students and marks are kept.</p>`);
 }
 $(document).on('click','[data-verify]',function(){if(!manages())return;const id=this.dataset.verify;const p=put('accounts',id,{...S.accounts[id],verified:true});draw();saved(p,nm(id)+' can log in now.')});
 $(document).on('click','[data-reset]',function(){if(!manages())return;const id=this.dataset.reset;ask('Remove this login?',nm(id)+' will have to register again. Students and marks are kept.','Remove login',()=>{put('accounts',id,null);draw()})});
 
+const putClass=c=>put('classes',wid(),{...c,by:me,on:new Date().toISOString()});
+const picker=()=>(isOffice(me)?`<div class="mb-3" style="max-width:420px"><label class="form-label" for="pick">Faculty member's class</label>${pick('id="pick"',workCls)}</div>`:'')+byLine(cls(wid()));
+$(document).on('change','#pick',function(){workCls=this.value;report='';if(undoFn)hideToast();this.blur();draw();$('#pick').trigger('focus')});
 function students(){
-  const c=cls(me),n=c.students.length;
-  $('#view').html(`<h1>${n?n+' students in your class':'Upload your student list'}</h1><p>Use an .xls or .xlsx file with the columns Register No and Student Name.</p>
+  const c=cls(wid()),n=c.students.length;
+  $('#view').html(`<h1>${n?n+(isOffice(me)?' students in this class':' students in your class'):isOffice(me)?'Upload the student list':'Upload your student list'}</h1>${picker()}<p>Use an .xls or .xlsx file with the columns Register No and Student Name.</p>
   <div class="acts mb-3"><button class="btn btn-gold" data-up="students">Upload student list</button><button class="btn btn-line" data-act="tplS">Download blank format</button>${n?'':'<button class="btn btn-line" data-act="sample">Try with 10 sample students</button>'}</div>${rep()}
   <label class="form-label" for="sec">Class and section</label><input class="form-control mb-4" id="sec" style="max-width:280px" maxlength="40" value="${esc(c.section)}" placeholder="III AI &amp; DS A">
   ${n?`<div class="table-responsive"><table class="table"><thead><tr><th>S.No</th><th>Register No</th><th>Student name</th></tr></thead><tbody>${c.students.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.r)}</td><td>${esc(s.n)}</td></tr>`).join('')}</tbody></table></div>`:''}`);
 }
-$(document).on('change','#sec',function(){if(undoFn)hideToast();put('classes',me,{...cls(me),section:this.value.trim()})});
+$(document).on('change','#sec',function(){if(undoFn)hideToast();putClass({...cls(wid()),section:this.value.trim()})});
 
 const assess=c=>TESTS.map((t,i)=>{const n=c.students.length,f=filled(c,i),p=n?f/n*100:0;const nums=c.students.map(s=>s.m[i]).filter(v=>typeof v==='number');return `<div><strong>${t}</strong> <span class="small-note">out of ${maxOf(i)}</span><div class="meter"><i class="${p===100?'full':''}" style="width:${p}%"></i></div><span class="small-note">${f}/${n} entered${nums.length?`, average ${r1(nums.reduce((a,b)=>a+b,0)/nums.length)}`:''}</span><button class="btn btn-navy" data-up="${i}">Upload ${t}</button></div>`}).join('');
 const cells=m=>{const t=total(m);return t?`<td class="num">${t.cat}</td><td class="num">${t.quiz}</td><td class="num"><strong>${t.all}</strong></td>`:'<td class="num">–</td><td class="num">–</td><td class="num">–</td>'};
 const totHead=()=>`<th class="num">CAT (${S.config.catW})</th><th class="num">Quiz (${S.config.quizW})</th><th class="num">Total (100)</th>`;
 function marks(){
-  const c=cls(me);
-  if(!c.students.length){$('#view').html('<h1>Upload your student list first</h1><p>Marks are matched to students by register number.</p><button class="btn btn-gold" data-tab="students">Go to student list</button>');return}
-  $('#view').html(`<h1>CAT and quiz marks</h1><p>Upload one test at a time, upload all seven together, or type in the table. Use AB for absent.</p>
+  const c=cls(wid());
+  if(!c.students.length){$('#view').html(`<h1>${isOffice(me)?'This class has no student list yet':'Upload your student list first'}</h1>${picker()}`+'<p>Marks are matched to students by register number.</p><button class="btn btn-gold" data-tab="students">Go to student list</button>');return}
+  $('#view').html(`<h1>CAT and quiz marks</h1>${picker()}<p>Upload one test at a time, upload all seven together, or type in the table. Use AB for absent.</p>
   <div class="ass mb-3" id="assess">${assess(c)}</div>
-  <div class="acts mb-3"><button class="btn btn-gold" data-up="all">Upload all marks in one file</button><button class="btn btn-line" data-act="tplM">Download mark sheet format</button><button class="btn btn-line" data-act="mine">Download my marks (.xlsx)</button></div>${rep()}
+  <div class="acts mb-3"><button class="btn btn-gold" data-up="all">Upload all marks in one file</button><button class="btn btn-line" data-act="tplM">Download mark sheet format</button><button class="btn btn-line" data-act="mine">Download ${isOffice(me)?'this class':'my marks'} (.xlsx)</button></div>${rep()}
   <div class="tall"><table class="table align-middle"><thead><tr><th>Register No</th><th>Student name</th>${TESTS.map((t,i)=>`<th class="num">${t}<br><span class="small-note">/${maxOf(i)}</span></th>`).join('')}${totHead()}</tr></thead><tbody>${c.students.map((s,r)=>`<tr data-r="${esc(s.r)}"><td>${esc(s.r)}</td><td>${esc(s.n)}</td>${TESTS.map((t,i)=>`<td class="num"><input class="mk" data-i="${i}" value="${esc(s.m[i]??'')}" aria-label="${t} for ${esc(s.n)}" autocomplete="off"></td>`).join('')}${cells(s.m)}</tr>`).join('')}</tbody></table></div><p class="small-note">The total appears when all seven marks are entered. Absent counts as 0.</p>`);
 }
 $(document).on('change','.mk',function(){
-  const i=+this.dataset.i,row=$(this).closest('tr'),c=copy(cls(me)),s=c.students.find(x=>x.r===row.attr('data-r'));if(!s)return;
+  const i=+this.dataset.i,row=$(this).closest('tr'),c=copy(cls(wid())),s=c.students.find(x=>x.r===row.attr('data-r'));if(!s)return;
   const v=parseMark(this.value,i);
   if(v===undefined){$(this).addClass('bad').attr('aria-invalid',true);toast(`${TESTS[i]} must be 0 to ${maxOf(i)}, or AB. The old mark is kept.`);return}
   $(this).removeClass('bad').removeAttr('aria-invalid');this.value=v??'';s.m[i]=v;if(undoFn)hideToast(); // undoing the upload now would also lose this mark
-  put('classes',me,c);
+  putClass(c);
   row.children().slice(-3).remove();row.append(cells(s.m));$('#assess').html(assess(c));
 });
 $(document).on('keydown','.mk',function(e){if(!/^(Enter|ArrowDown|ArrowUp)$/.test(e.key))return;e.preventDefault();const r=$(this).closest('tr');(e.key==='ArrowUp'?r.prev():r.next()).find(`[data-i=${this.dataset.i}]`).trigger('focus').trigger('select')});
@@ -268,18 +274,19 @@ function files(){
   const see=k=>seesHidden()||shown(k),docs=[...(s?.file&&see('syllabus')?[['Syllabus','Syllabus',s.by,fileLink(s.file)]]:[]),...(p?.file&&see('plan')?[['Lesson plan','Lesson plan',p.by,fileLink(p.file)]]:[]),
     ...noteList().filter(n=>see('notes')&&(n.file||n.l)).map(n=>['Notes of lesson',n.t,n.by,(n.file?fileLink(n.file):'')+linkHtml(n.l)]),...(see('material')?mats().items:[]).map(x=>['Subject content',x.t,x.by,x.asset?fileLink(x):web(x.url)])];
   $('#view').html(`<h1>Faculty files</h1><p>Student lists and marks of each class, and every file and link added in General.</p>
-  <h2>Class files</h2><div class="table-responsive mb-4"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Section</th><th class="num">Students</th><th class="num">Marks entered</th><th>File</th></tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length,g=TESTS.reduce((a,_,k)=>a+filled(c,k),0);return `<tr><td>${esc(nm(id))}</td><td>${esc(c.section)||'–'}</td><td class="num">${n}</td><td class="num">${n?g+'/'+n*TESTS.length:'–'}</td><td>${n?`<div class="acts"><button class="btn btn-navy" data-seeclass="${id}">View</button><button class="btn btn-line" data-getclass="${id}">Download (.xlsx)</button></div>`:'No student list yet'}</td></tr>`}).join('')}</tbody></table></div>
+  <h2>Class files</h2><div class="table-responsive mb-4"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Section</th><th class="num">Students</th><th class="num">Marks entered</th><th>File</th></tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length,g=TESTS.reduce((a,_,k)=>a+filled(c,k),0);return `<tr><td>${esc(nm(id))}</td><td>${esc(c.section)||'–'}</td><td class="num">${n}</td><td class="num">${n?g+'/'+n*TESTS.length:'–'}</td><td>${n?`<div class="acts"><button class="btn btn-navy" data-seeclass="${id}">View</button>${isOffice(me)?`<button class="btn btn-gold" data-workclass="${id}">Open and edit</button>`:''}<button class="btn btn-line" data-getclass="${id}">Download (.xlsx)</button></div>`:isOffice(me)?`<button class="btn btn-gold" data-workclass="${id}">Add student list</button>`:'No student list yet'}</td></tr>`}).join('')}</tbody></table></div>
   <h2>Shared files and links</h2>${docs.length?`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Page</th><th>Title</th><th>Last changed by</th><th>File or link</th></tr></thead><tbody>${docs.map(([a,t,by,f])=>`<tr><td>${a}</td><td>${esc(t)}</td><td>${by?esc(nm(by)):'–'}</td><td><div class="acts align-items-center">${f}</div></td></tr>`).join('')}</tbody></table></div>`:'<p>No files or links have been added in General yet.</p>'}`);
 }
+$(document).on('click','[data-workclass]',function(){if(!isOffice(me))return;workCls=this.dataset.workclass;tab=cls(workCls).students.length?'marks':'students';report='';draw();scrollTo(0,0);$('#pick').trigger('focus')});
 $(document).on('click','[data-seeclass]',function(){const id=this.dataset.seeclass;tab='all';draw();$('#ff').val(id);fillAll();$('#ff').trigger('focus')});
 $(document).on('click','[data-getclass]',function(){if(!seesAll())return;const id=this.dataset.getclass,c=cls(id);save(`AD23631_${shortN(id).replace(/[^a-z0-9]+/gi,'_')}_marks.xlsx`,[['Marks',[['S.No','Register No','Student Name',...TESTS,...HT],...c.students.map((s,k)=>[k+1,s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)])]]])});
 
 function setup(){
   const c=S.config;
-  $('#view').html(`<h1>Settings</h1><form id="cf" style="max-width:640px"><h2>Marks</h2><p>CAT 1 and 2 together carry ${c.catW} and the five quizzes together carry ${c.quizW}, making 100.</p><div class="row g-3 mb-4">${[['catMax','Each CAT is out of'],['quizMax','Each quiz is out of'],['catW','CAT share of 100']].map(([k,l])=>`<div class="col-sm-4"><label class="form-label" for="${k}">${l}</label><input class="form-control" type="number" min="1" max="${k==='catW'?99:200}" required id="${k}" value="${c[k]}"></div>`).join('')}</div><h2>Faculty names</h2>${c.names.map((n,i)=>`<label class="form-label" for="n${i}">${i?'Faculty '+(i+1):'Course coordinator'}</label><input class="form-control mb-3" id="n${i}" required maxlength="60" value="${esc(n)}">`).join('')}<h2 class="mt-2">HOD and admin names</h2>${Object.entries(OFFICE).map(([k,l])=>`<label class="form-label" for="o${k}">${l} (optional)</label><input class="form-control mb-3" id="o${k}" maxlength="60" value="${esc(S.config[k])}">`).join('')}<button class="btn btn-gold">Save settings</button></form>`);
+  $('#view').html(`<h1>Settings</h1><form id="cf" style="max-width:640px"><h2>Marks</h2><p>CAT 1 and 2 together carry ${c.catW} and the five quizzes together carry ${c.quizW}, making 100.</p><div class="row g-3 mb-4">${[['catMax','Each CAT is out of'],['quizMax','Each quiz is out of'],['catW','CAT share of 100'],['passPct','Pass mark (%)'],['projMax','Each project review is out of']].map(([k,l])=>`<div class="col-sm-4"><label class="form-label" for="${k}">${l}</label><input class="form-control" type="number" min="1" max="${k==='catW'?99:k==='passPct'?100:200}" required id="${k}" value="${c[k]}"></div>`).join('')}</div><h2>Faculty names</h2>${c.names.map((n,i)=>`<label class="form-label" for="n${i}">${i?'Faculty '+(i+1):'Course coordinator'}</label><input class="form-control mb-3" id="n${i}" required maxlength="60" value="${esc(n)}">`).join('')}<h2 class="mt-2">HOD and admin names</h2>${Object.entries(OFFICE).map(([k,l])=>`<label class="form-label" for="o${k}">${l} (optional)</label><input class="form-control mb-3" id="o${k}" maxlength="60" value="${esc(S.config[k])}">`).join('')}<button class="btn btn-gold">Save settings</button></form>`);
 }
-$(document).on('submit','#cf',e=>{e.preventDefault();const n={...S.config,catMax:+$('#catMax').val(),quizMax:+$('#quizMax').val(),catW:+$('#catW').val(),names:STAFF.map((_,i)=>$('#n'+i).val().trim()||DEFAULTS.names[i])};n.quizW=100-n.catW;Object.keys(OFFICE).forEach(k=>n[k]=$('#o'+k).val().trim());
-  const over=STAFF.some(id=>cls(id).students.some(s=>s.m.some((v,i)=>typeof v==='number'&&v>(i<2?n.catMax:n.quizMax))));
+$(document).on('submit','#cf',e=>{e.preventDefault();const n={...S.config,catMax:+$('#catMax').val(),quizMax:+$('#quizMax').val(),catW:+$('#catW').val(),passPct:+$('#passPct').val(),projMax:+$('#projMax').val(),names:STAFF.map((_,i)=>$('#n'+i).val().trim()||DEFAULTS.names[i])};n.quizW=100-n.catW;Object.keys(OFFICE).forEach(k=>n[k]=$('#o'+k).val().trim());
+  const over=STAFF.some(id=>cls(id).students.some(s=>s.m.some((v,i)=>typeof v==='number'&&v>(i<2?n.catMax:n.quizMax))))||STAFF.some(id=>proj(id).some(b=>b.s.some(x=>x.v.some(v=>typeof v==='number'&&v>n.projMax))));
   if(over){toast('Not saved: some marks already entered are higher than the new maximum.');return}
   document.activeElement?.blur();const p=put('config','course',n);draw();saved(p,'Settings saved.')});
 
@@ -485,6 +492,103 @@ function inPlan(wb){
   setGen('plan',{...plan(),rows:all.slice(0,300)},`${Math.min(300,all.length)} sessions uploaded.`,true);
 }
 
+/* ---------- Result analysis ---------- */
+let aCls=null,aTest=0;                              // class ('' = all) and test on screen; test 7 is the total out of 100
+const TN=[...TESTS,'Total'],aMax=k=>k===7?100:maxOf(k),pass=(v,k)=>v>=aMax(k)*S.config.passPct/100;
+const mean=a=>a.length?r1(a.reduce((x,y)=>x+y,0)/a.length):null;
+function stat(ids,k){
+  const all=ids.flatMap(id=>cls(id).students.map(s=>({s,id,v:k===7?total(s.m)?.all:s.m[k]}))),on=all.filter(x=>typeof x.v==='number').sort((a,b)=>b.v-a.v||a.s.n.localeCompare(b.s.n)),ab=all.filter(x=>x.v==='AB'),ok=on.filter(x=>pass(x.v,k)),nums=on.map(x=>x.v);
+  return{n:all.length,on,ab,ok,low:on.filter(x=>!pass(x.v,k)).reverse(),wait:all.length-on.length-ab.length,pct:on.length?r1(ok.length/on.length*100):null,avg:mean(nums),hi:nums[0]??null,lo:nums[nums.length-1]??null};
+}
+const BANDS=[90,80,70,60,50,40,0],dash=v=>v===null?'–':v;
+function bandsOf(on,k){const b=BANDS.map(()=>0);on.forEach(x=>b[BANDS.findIndex(f=>x.v/aMax(k)*100>=f)]++);return b}
+const hbar=(l,w,t)=>`<div class="hb"><span>${l}</span><i><b style="width:${w}%"></b></i><span class="num">${t}</span></div>`;
+const pick=(attr,now,first)=>`<select class="form-select" ${attr}>${first?`<option value="">${first}</option>`:''}${STAFF.map(i=>`<option value="${i}" ${i===now?'selected':''}>${esc(nm(i))}</option>`).join('')}</select>`;
+function analysis(){
+  if(aCls===null)aCls=STAFF.includes(me)&&me!=='s1'?me:'';
+  const ids=aCls?[aCls]:STAFF,k=aTest,t=stat(ids,k),b=bandsOf(t.on,k),top=Math.max(1,...b),best=t.on.slice(0,10),tie=t.on.slice(10).filter(x=>x.v===best[9].v).length,need=[...t.low,...t.ab];
+  const who=x=>`<td>${esc(x.s.r)}</td><td>${esc(x.s.n)}</td>${aCls?'':`<td>${esc(nm(x.id))}</td>`}<td class="num">${esc(x.v)}</td>`,hd=`<th>Register No</th><th>Student name</th>${aCls?'':'<th>Faculty</th>'}<th class="num">${TN[k]} (${aMax(k)})</th>`;
+  $('#view').html(`<h1>${t.on.length?`${t.pct}% passed ${k===7?'overall':TN[k]}`:`No ${TN[k]} marks to analyse yet`}</h1><p>The pass mark is ${S.config.passPct}% (${r1(aMax(k)*S.config.passPct/100)} out of ${aMax(k)}). Pass percentage counts only students who ${k===7?'have all seven marks; an absent test counts as 0':'wrote the test'}.</p>
+  <div class="row g-3 mb-4"><div class="col-sm-5"><label class="d-block"><span class="form-label d-block">Class</span>${pick('data-acls',aCls,'All classes')}</label></div><div class="col-sm-4"><label class="d-block"><span class="form-label d-block">Test</span><select class="form-select" data-atest>${TN.map((x,i)=>`<option value="${i}" ${i===k?'selected':''}>${x}</option>`).join('')}</select></label></div><div class="col-sm-3 d-flex align-items-end"><button class="btn btn-gold w-100" data-act="analysisOut">Download analysis (.xlsx)</button></div></div>
+  ${t.on.length||t.ab.length?`<div class="kp">${[[k===7?'Totals ready':'Wrote the test',t.on.length+' of '+t.n],['Passed',t.ok.length],['Below pass mark',t.low.length],...(k===7?[]:[['Absent',t.ab.length]]),['Average',dash(t.avg)],['Highest',dash(t.hi)],['Lowest',dash(t.lo)]].map(([l,v])=>`<div><strong>${v}</strong>${l}</div>`).join('')}</div>
+  ${t.wait?`<p class="small-note">${t.wait} student${t.wait===1?' is':'s are'} not counted because ${k===7?'some marks are':'the mark is'} not entered.</p>`:''}
+  <div class="row gy-4 gx-lg-4 mb-4"><section class="col-lg-6"><h2>Students in each mark range</h2>${BANDS.map((f,i)=>hbar(i===6?'Below 40%':i?`${f} to ${f+9}%`:'90 to 100%',b[i]/top*100,b[i])).join('')}</section>
+  <section class="col-lg-6"><h2>Pass percentage by class</h2>${STAFF.map(id=>{const p=stat([id],k).pct;return hbar(esc(shortN(id)),p||0,p===null?'–':p+'%')}).join('')}</section></div>`:''}
+  <h2>All tests</h2><div class="table-responsive mb-4"><table class="table"><thead><tr><th>Test</th>${['Out of','Wrote','Absent','Passed','Pass %','Average','Highest','Lowest'].map(h=>`<th class="num">${h}</th>`).join('')}</tr></thead><tbody>${TN.map((n,i)=>{const x=stat(ids,i);return `<tr><td>${n}</td>${[aMax(i),x.on.length,i===7?'–':x.ab.length,x.ok.length,dash(x.pct),dash(x.avg),dash(x.hi),dash(x.lo)].map(v=>`<td class="num">${v}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+  ${t.on.length||t.ab.length?`<div class="row gy-4 gx-lg-4"><section class="col-lg-6"><h2>Top scorers</h2><div class="table-responsive"><table class="table"><thead><tr>${hd}</tr></thead><tbody>${best.map(x=>`<tr>${who(x)}</tr>`).join('')}</tbody></table></div>${tie?`<p class="small-note">${tie} more scored the same as the last mark shown.</p>`:''}</section>
+  <section class="col-lg-6"><h2>Need support (${need.length})</h2>${need.length?`<div class="table-responsive" style="max-height:560px;overflow:auto" tabindex="0"><table class="table"><thead><tr>${hd}</tr></thead><tbody>${need.map(x=>`<tr>${who(x)}</tr>`).join('')}</tbody></table></div>`:'<p>Everyone who wrote this test passed.</p>'}</section></div>`:''}`);
+}
+$(document).on('change','[data-acls]',function(){aCls=this.value;draw();$('[data-acls]').trigger('focus')});
+$(document).on('change','[data-atest]',function(){aTest=+this.value;draw();$('[data-atest]').trigger('focus')});
+
+/* ---------- Mini projects: each faculty member keeps the batches of one class ---------- */
+const SIZE=3,REV=['Review 1','Review 2','Final review'];let pCls=null; // batch: {id,no,t,p,s:[{r,v:[3 marks]}]}
+const proj=id=>S.projects[id]?.batches||[];
+const batched=B=>new Set(B.flatMap(b=>b.s.map(x=>rk(x.r))));
+const nextNo=B=>Math.max(0,...B.map(b=>parseInt(b.no)||0))+1;
+const revMark=v=>{if(!has(v)||String(v).trim()==='')return null;if(/^(ab|a|absent)$/i.test(String(v).trim()))return 'AB';const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=S.config.projMax?n:undefined};
+const revAvg=v=>v.every(has)?r1(v.reduce((a,x)=>a+val(x),0)/v.length):null;
+const putProj=B=>put('projects',wid(),{batches:B,by:me,on:new Date().toISOString()});
+function setProj(B,msg,undo=true){const who=me,id=wid(),old=copy(S.projects[id]||null),p=putProj(B),on=S.projects[id].on;draw();if(msg)saved(p,msg,undo?()=>{if(me===who){if(S.projects[id]?.on!==on){toast('These batches were changed by someone else since, so this was not undone.');return}put('projects',id,old);report='';draw()}}:null);return p}
+const editB=(id,f)=>{const B=copy(proj(wid())),b=B.find(x=>x.id===id);if(b){f(b,B);return B}};
+function sameTitle(b,id){const k=norm(b.t);return k?STAFF.flatMap(i=>proj(i).filter(x=>!(i===id&&x.id===b.id)&&norm(x.t)===k).map(x=>`batch ${x.no}, ${shortN(i)}`)):[]}
+function project(){
+  if(pCls===null)pCls=STAFF.includes(me)?me:'s1';
+  if(isOffice(me))pCls=workCls;
+  const id=pCls,own=id===wid(),B=proj(id),st=cls(id).students,by=new Map(st.map(s=>[rk(s.r),s])),inB=batched(B),free=st.filter(s=>!inB.has(rk(s.r))),all=STAFF.flatMap(proj),mx=S.config.projMax,named=B.filter(b=>b.t).length;
+  $('#view').html(`<h1>Mini projects</h1><p>${all.length} batch${all.length===1?'':'es'} in all classes, ${all.filter(b=>b.t).length} with a project title. Review marks are out of ${mx} and are not part of the internal total.</p>
+  <div class="row g-3 mb-3"><div class="col-sm-5"><label class="d-block"><span class="form-label d-block">Class</span>${pick('data-pcls',id)}</label></div></div>
+  <div class="acts mb-3">${own&&free.length?`<button class="btn btn-gold" data-act="batchAuto">Make batches of ${SIZE}</button>`:''}${own&&st.length?`<button class="btn btn-navy" data-up="project">Upload batches and problem statements</button><button class="btn btn-line" data-act="projForm">Download project sheet</button>`:''}${all.length?'<button class="btn btn-line" data-act="projAll">Download all classes (.xlsx)</button>':''}</div>${rep()}${byLine(S.projects[id])}
+  ${!st.length?`<p>${own?'Upload the student list first, then make the batches.':'This class has no student list yet.'}</p>`:`<p><strong>${B.length} batch${B.length===1?'':'es'}</strong>, ${named} with a title, ${free.length} student${free.length===1?'':'s'} without a batch.${free.length&&B.length?' Without a batch: '+free.slice(0,12).map(s=>esc(s.n)).join(', ')+(free.length>12?` and ${free.length-12} more.`:'.'):''}</p>`}
+  ${own&&B.length?'<p class="small-note">To fill in many batches at once, download the project sheet, type in Excel and upload the same file.</p>':''}
+  ${B.map(b=>{const twin=sameTitle(b,id);return `<details class="note" data-id="b-${esc(b.id)}" ${noteOpen.has('b-'+b.id)?'open':''}><summary>Batch ${esc(b.no)}: ${esc(b.t)||'no title yet'} <span class="small-note fw-normal">(${b.s.length} student${b.s.length===1?'':'s'})</span></summary>
+    ${twin.length?`<p class="small-note"><strong>Same title as ${esc(twin.slice(0,3).join('; '))}.</strong></p>`:''}
+    ${own?`<label class="d-block mb-3"><span class="form-label d-block">Project title</span><input class="form-control" data-pt="${esc(b.id)}" maxlength="200" value="${esc(b.t)}"></label><label class="d-block mb-3"><span class="form-label d-block">Problem statement</span><textarea class="form-control" rows="5" maxlength="4000" data-pp="${esc(b.id)}">${esc(b.p)}</textarea></label>`:b.p?`<h3>Problem statement</h3><p class="pre">${esc(b.p)}</p>`:''}
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Register No</th><th>Student name</th>${REV.map(r=>`<th class="num">${r}</th>`).join('')}<th class="num">Average</th>${own?'<th>Action</th>':''}</tr></thead><tbody>${b.s.map(x=>{const n=by.get(rk(x.r))?.n;return `<tr><td>${esc(x.r)}</td><td>${n?esc(n):'Not in the student list'}</td>${x.v.map((v,i)=>`<td class="num">${own?`<input class="mk0" data-rv="${i}" data-b="${esc(b.id)}" data-r="${esc(x.r)}" value="${esc(v??'')}" autocomplete="off" aria-label="${REV[i]} for ${esc(n||x.r)}">`:esc(v??'–')}</td>`).join('')}<td class="num avg">${dash(revAvg(x.v))}</td>${own?`<td><button class="btn btn-line" data-out="${esc(x.r)}" data-b="${esc(b.id)}" aria-label="Take ${esc(n||x.r)} out of batch ${esc(b.no)}">Take out</button></td>`:''}</tr>`}).join('')}</tbody></table></div>
+    ${own?`<div class="acts align-items-end pb-3">${b.s.length<SIZE&&free.length?`<label><span class="form-label d-block">Add a student</span><select class="form-select" data-in="${esc(b.id)}"><option value="">Choose a student</option>${free.map(s=>`<option value="${esc(s.r)}">${esc(s.r)} ${esc(s.n)}</option>`).join('')}</select></label>`:''}<button class="btn btn-line" data-delb="${esc(b.id)}">Remove batch</button></div>`:''}</details>`}).join('')}`);
+}
+$(document).on('change','[data-pcls]',function(){pCls=this.value;if(isOffice(me)){workCls=pCls;if(undoFn)hideToast()}report='';draw();$('[data-pcls]').trigger('focus')});
+// titles, statements and marks save as they are changed, without redrawing the field being typed in
+$(document).on('change','[data-pt],[data-pp]',function(){const t=this.dataset.pt!==undefined,id=t?this.dataset.pt:this.dataset.pp,v=this.value.trim(),B=editB(id,b=>{b[t?'t':'p']=v});if(!B)return;if(undoFn)hideToast();saved(putProj(B),'Saved.');
+  if(t){const b=B.find(x=>x.id===id),s=$(this).closest('details').find('summary')[0].firstChild;s.data=`Batch ${b.no}: ${v||'no title yet'} `;const w=sameTitle(b,wid());if(w.length)toast('Saved. This is the same title as '+w[0]+'.')}});
+$(document).on('change','.mk0',function(){const i=+this.dataset.rv,{b,r}=this.dataset,v=revMark(this.value);
+  if(v===undefined){$(this).addClass('bad').attr('aria-invalid',true);toast(`${REV[i]} must be 0 to ${S.config.projMax}, or AB. The old mark is kept.`);return}
+  let row;const B=editB(b,x=>{row=x.s.find(y=>y.r===r);if(row)row.v[i]=v});if(!B||!row)return;if(undoFn)hideToast();$(this).removeClass('bad').removeAttr('aria-invalid');this.value=v??'';putProj(B);$(this).closest('tr').find('.avg').text(dash(revAvg(row.v)))});
+$(document).on('change','[data-in]',function(){const r=this.value,id=this.dataset.in;if(!r)return;const B=editB(id,(b,B)=>{if(b.s.length<SIZE&&!batched(B).has(rk(r)))b.s.push({r,v:[null,null,null]})});this.blur();if(B)setProj(B,'Student added to the batch.')});
+$(document).on('click','[data-out]',function(){const r=this.dataset.out,B=editB(this.dataset.b,b=>{b.s=b.s.filter(x=>x.r!==r)});if(B)setProj(B,'Student taken out of the batch.')});
+$(document).on('click','[data-delb]',function(){const id=this.dataset.delb;setProj(copy(proj(wid())).filter(b=>b.id!==id),'Batch removed.')});
+function autoBatch(){
+  const B=copy(proj(wid())),inB=batched(B),free=cls(wid()).students.filter(s=>!inB.has(rk(s.r)));let no=nextNo(B),i=0;const start=B.length;
+  while(i<free.length){const left=free.length-i,k=left===SIZE+1?2:Math.min(SIZE,left);B.push({id:newId(),no:String(no++),t:'',p:'',s:free.slice(i,i+k).map(s=>({r:s.r,v:[null,null,null]}))});i+=k} // never leave one student alone when it can be avoided
+  if(B.length>start)setProj(B,`${B.length-start} batches made in register order.`);
+}
+const PH=['Batch','Register No','Student Name','Project Title','Problem Statement',...REV];
+const projRows=id=>{const by=new Map(cls(id).students.map(s=>[rk(s.r),s.n]));return proj(id).flatMap(b=>(b.s.length?b.s:[null]).map((x,i)=>[b.no,x?x.r:'',x?by.get(rk(x.r))||'':'',i?'':b.t,i?'':b.p,...(x?x.v.map(v=>v??''):['','',''])]))};
+/* rows of a sheet to batches; old keeps marks and text that the sheet leaves blank */
+function readBatches(h,body,old,known){
+  const at=f=>h.findIndex(v=>f(norm(v))),c={b:at(k=>/^(batch|team|group)/.test(k)),r:h.findIndex(isReg),t:at(k=>/title/.test(k)),p:at(k=>/problem|statement|abstract/.test(k)&&!/title/.test(k)),v:[at(k=>/^(review1|firstreview|reviewi$)/.test(k)),at(k=>/^(review2|secondreview|reviewii$)/.test(k)),at(k=>/^(final|review3|thirdreview|reviewiii$)/.test(k))]};
+  const B=copy(old),key=v=>norm(String(v).replace(/^(batch|team|group)\s*(no\.?)?/i,''))||norm(v),was=new Map(old.flatMap(b=>b.s.map(x=>[rk(x.r),x.v]))),seen=new Set(),fresh=new Set(),unk=[],dup=[],bad=[];let cur=null;
+  for(const r of body){
+    const g=i=>i<0?'':String(r[i]??'').trim(),no=g(c.b);if(!r.some(v=>String(v??'').trim()))continue;
+    if(no){cur=B.find(b=>key(b.no)===key(no));if(!cur){cur={id:newId(),no:no.replace(/^(batch|team|group)\s*(no\.?)?\s*/i,'').slice(0,20)||no.slice(0,20),t:'',p:'',s:[]};B.push(cur)}if(!fresh.has(cur)){fresh.add(cur);if(c.r>=0)cur.s=[]}}
+    if(!cur)continue;
+    if(g(c.t))cur.t=g(c.t).slice(0,200);if(g(c.p))cur.p=g(c.p).slice(0,4000);
+    const reg=g(c.r),k=rk(reg);if(!reg)continue;
+    if(known&&!known.has(k)){unk.push(reg);continue}if(seen.has(k)){dup.push(reg);continue}seen.add(k);
+    const v=[...(was.get(k)||[null,null,null])];c.v.forEach((i,n)=>{if(i<0)return;const m=revMark(r[i]);if(m===undefined)bad.push(`${reg} ${REV[n]} = ${r[i]}`);else if(m!==null)v[n]=m});
+    cur.s.push({r:known?known.get(k):reg,v});
+  }
+  B.forEach(b=>{if(!fresh.has(b))b.s=b.s.filter(x=>!seen.has(rk(x.r)))}); // a student moved to another batch
+  return{B:B.filter(b=>b.s.length||b.t||b.p),n:fresh.size,note:list(unk,'Not in the student list of this class, skipped')+list(dup,'Listed twice, only the first row was used')+list(bad,`Review marks outside 0 to ${S.config.projMax}, skipped`)+list([...fresh].filter(b=>b.s.length>SIZE).map(b=>`Batch ${b.no}`),`More than ${SIZE} students, please check`)};
+}
+function inProject(wb){
+  for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:true}),h=rows.slice(0,20).findIndex(r=>r.some(v=>/^(batch|team|group)/.test(norm(v)))&&r.some(v=>isReg(v)||/title|problem|statement/.test(norm(v))));if(h<0)continue;
+    const g=readBatches(rows[h],rows.slice(h+1),proj(wid()),new Map(cls(wid()).students.map(s=>[rk(s.r),s.r])));report=g.note.trim();
+    if(!g.n){report=('The heading row was found but there are no batches under it.\n'+report).trim();draw();return}
+    setProj(g.B,`${g.n} batches uploaded.`);return}
+  report='No batches found. The heading row needs Batch, and Register No, Project Title or Problem Statement.';draw();
+}
+
 /* ---------- Excel in ---------- */
 let upKind=null;
 $(document).on('click','[data-up]',function(){upKind=this.dataset.up;$('#file').val('').trigger('click')});
@@ -495,22 +599,23 @@ const testAt=v=>{const k=norm(v).replace(/^catii(?!i)/,'cat2').replace(/^cati(?!
 function head(rows,ok){for(let r=0;r<Math.min(20,rows.length);r++)if(rows[r].some(isReg)&&ok(rows[r]))return r;return -1}
 function rowsOf(wb,ok){for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:true}),h=head(rows,ok);if(h>=0)return{h:rows[h],body:rows.slice(h+1)}}return null}
 const list=(a,l)=>a.length?`\n${l}: ${a.slice(0,8).join(', ')}${a.length>8?` and ${a.length-8} more`:''}`:'';
-function setClass(c,msg){const old=copy(cls(me)),who=me,p=put('classes',me,c);draw();saved(p,msg,()=>{if(me===who){put('classes',who,old);report='';draw()}})}
+function setClass(c,msg){const old=copy(cls(wid())),who=me,id=wid(),p=putClass(c),on=cls(id).on;draw();saved(p,msg,()=>{if(me===who){if(cls(id).on!==on){toast('This class was changed by someone else after your upload, so it was not undone.');return}put('classes',id,old);report='';draw()}})}
 $('#file').on('change',async function(){
-  const f=this.files[0];if(!f)return;report='';let wb;
+  const f=this.files[0],who=me,id=wid();if(!f)return;report='';let wb;
   try{wb=XLSX.read(await f.arrayBuffer(),{type:'array',raw:upKind==='plan'})}catch(e){report='This file could not be read. Save it as .xls or .xlsx and try again.';draw();return}
-  if(upKind==='students')inStudents(wb);else if(upKind==='restore')inRestore(wb);else if(upKind==='plan')inPlan(wb);else inMarks(wb,upKind);
+  if(me!==who||wid()!==id)return; // the class was switched while the file was being read
+  if(upKind==='students')inStudents(wb);else if(upKind==='restore')inRestore(wb);else if(upKind==='plan')inPlan(wb);else if(upKind==='project')inProject(wb);else inMarks(wb,upKind);
 });
 function inStudents(wb){
   const t=rowsOf(wb,r=>r.some(isName));
   if(!t){report='No student list found. The file needs a heading row with Register No and Student Name.';draw();return}
-  const a=t.h.findIndex(isReg),b=t.h.findIndex(isName),old=new Map(cls(me).students.map(s=>[rk(s.r),s])),seen=new Set(),out=[],dup=[],bad=[];
+  const a=t.h.findIndex(isReg),b=t.h.findIndex(isName),old=new Map(cls(wid()).students.map(s=>[rk(s.r),s])),seen=new Set(),out=[],dup=[],bad=[];
   t.body.forEach(r=>{const reg=String(r[a]).trim(),n=String(r[b]).trim();if(!reg&&!n)return;if(!reg||!n){bad.push(reg||n);return}const k=rk(reg);if(seen.has(k)){dup.push(reg);return}seen.add(k);out.push({r:reg,n,m:old.get(k)?.m||Array(7).fill(null)})});
   if(!out.length){report='The heading row was found but there are no students under it.';draw();return}
   const gone=[...old].filter(([k])=>!seen.has(k)).map(([,s])=>s.r);
-  const also=STAFF.filter(i=>i!==me).flatMap(i=>cls(i).students.filter(s=>seen.has(rk(s.r))).map(s=>`${s.r} (${nm(i)})`));
+  const also=STAFF.filter(i=>i!==wid()).flatMap(i=>cls(i).students.filter(s=>seen.has(rk(s.r))).map(s=>`${s.r} (${nm(i)})`));
   report=(list(dup,'Repeated register numbers skipped')+list(bad,'Rows missing a register number or name')+list(gone,'Removed because they are not in the new list')+list(also,'Also in another faculty list, please check')).trim();
-  setClass({...cls(me),students:out},`${out.length} students uploaded.`);
+  setClass({...cls(wid()),students:out},`${out.length} students uploaded.`);
 }
 function inMarks(wb,kind){
   const one=kind==='all'?-1:+kind,isM=v=>/^(marks?|score)/.test(norm(v));
@@ -518,23 +623,25 @@ function inMarks(wb,kind){
   if(!t){report=`No marks found. The heading row needs Register No and ${one<0?'at least one of '+TESTS.join(', '):TESTS[one]+' or Marks'}.`;draw();return}
   const a=t.h.findIndex(isReg),cols=[];
   if(one>=0){let k=t.h.findIndex(v=>testAt(v)===one);if(k<0)k=t.h.findIndex(isM);cols.push([one,k])}else TESTS.forEach((_,i)=>{const k=t.h.findIndex(v=>testAt(v)===i);if(k>=0)cols.push([i,k])});
-  const c=copy(cls(me)),by=new Map(c.students.map(s=>[rk(s.r),s])),unk=[],bad=[],seen=new Set(),dup=[];let n=0;
+  const c=copy(cls(wid())),by=new Map(c.students.map(s=>[rk(s.r),s])),unk=[],bad=[],seen=new Set(),dup=[];let n=0;
   t.body.forEach(r=>{const reg=String(r[a]).trim();if(!reg)return;const s=by.get(rk(reg));if(!s){unk.push(reg);return}if(seen.has(s)){dup.push(reg);return}seen.add(s);
     cols.forEach(([i,k])=>{const v=parseMark(r[k],i);if(v===undefined)bad.push(`${reg} ${TESTS[i]} = ${r[k]}`);else if(v!==null){s.m[i]=v;n++}})});
-  report=(list(unk,'Not in your student list, skipped')+list(dup,'Repeated register numbers, only the first row was used')+list(bad,`Marks outside the allowed range, skipped (CAT 0 to ${S.config.catMax}, quiz 0 to ${S.config.quizMax})`)).trim();
+  report=(list(unk,`Not in ${isOffice(me)?'this class':'your student list'}, skipped`)+list(dup,'Repeated register numbers, only the first row was used')+list(bad,`Marks outside the allowed range, skipped (CAT 0 to ${S.config.catMax}, quiz 0 to ${S.config.quizMax})`)).trim();
   if(!n){report=('No marks were added.\n'+report).trim();draw();return}
   setClass(c,`${n} marks uploaded for ${cols.map(x=>TESTS[x[0]]).join(', ')}.`);
 }
 function inRestore(wb){
   const sh=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):null,m=sh('Marks'),f=sh('Faculty'),st=sh('Settings');
   if(!m||!f||!st||!st[0]){report='This is not a database file from this app.';draw();return}
-  const cfg={...S.config},z=st[0];['catMax','quizMax','catW','quizW'].forEach(k=>{if(+z[k]>0)cfg[k]=+z[k]});
+  const cfg={...S.config},z=st[0],pj=sh('Projects');['catMax','quizMax','catW','quizW','passPct','projMax'].forEach(k=>{if(+z[k]>0)cfg[k]=+z[k]});
   if(!(cfg.catW<100)){report='The CAT share in the Settings sheet must be below 100. Nothing was restored.';draw();return}
   cfg.quizW=100-cfg.catW;const lost=[];
   const next={};f.forEach(r=>{const i=STAFF.indexOf(r.id);if(i<0)return;if(r.Faculty){cfg.names=[...cfg.names];cfg.names[i]=String(r.Faculty)}next[r.id]={section:String(r.Section??''),students:[]}});
   const okV=(v,i,reg)=>{const n=parseMark(v,i,cfg);if(n===undefined)lost.push(`${reg} ${TESTS[i]} = ${v}`);return n??null};
   m.forEach(r=>{if(next[r.id]&&r['Register No']!=='')next[r.id].students.push({r:String(r['Register No']),n:String(r['Student Name']),m:TESTS.map((t,i)=>okV(r[t],i,r['Register No']))})});
-  ask('Replace all class data?',`The file holds ${m.length} students. It replaces every student list and mark now in the register. Logins stay as they are.`,'Replace data',()=>{const p=[put('config','course',cfg),...Object.keys(next).map(id=>put('classes',id,next[id]))];report=list(lost,'Marks outside the allowed range, left blank').trim();draw();saved(Promise.all(p).then(a=>a.every(Boolean)),'Database restored.')});
+  ask('Replace all class data?',`The file holds ${m.length} students. It replaces every student list and mark${pj?', and every mini project batch,':''} now in the register. Logins stay as they are.`,'Replace data',()=>{const p=[put('config','course',cfg),...Object.keys(next).map(id=>put('classes',id,next[id]))];let more='';
+    if(pj)Object.keys(next).forEach(id=>{const g=readBatches(PH,pj.filter(r=>r.id===id).map(r=>PH.map(k=>r[k]??'')),[],null);more+=g.note;p.push(put('projects',id,{batches:g.B}))});
+    report=(list(lost,'Marks outside the allowed range, left blank')+more).trim();draw();saved(Promise.all(p).then(a=>a.every(Boolean)),'Database restored.')});
 }
 
 /* ---------- Excel out ---------- */
@@ -554,9 +661,9 @@ const acts={
   notesOut(){save('AD23631_notes_of_lesson.xlsx',[['Notes',[['Unit','Topic',...NOTE.map(n=>n[1])],...noteList().map(n=>[n.u||'',n.t,...NOTE.map(([k])=>n[k]||'')])]]])},
   planOut(){save('AD23631_lesson_plan.xlsx',[['Lesson plan',[['S.No','Date','Unit','Topic','Hours','Method'],...plan().rows.map((r,i)=>[i+1,r.d,r.u,r.t,r.h===''?'':+r.h||r.h,r.m])]]])},
   tplS(){save('Student_list_format.xlsx',[['Students',[['S.No','Register No','Student Name']]]])},
-  tplM(){save('Mark_sheet_format.xlsx',[['Marks',[['Register No','Student Name',...TESTS],...cls(me).students.map(s=>[s.r,s.n,...s.m.map(v=>v??'')])]]])},
-  mine(){save('AD23631_my_marks.xlsx',[['Marks',[['Register No','Student Name',...TESTS,...HT],...cls(me).students.map(s=>[s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)])]]])},
-  sample(){setClass({...cls(me),students:Array.from({length:10},(_,i)=>({r:'SAMPLE'+String(i+1).padStart(3,'0'),n:'Sample student '+(i+1),m:Array(7).fill(null)}))},'10 sample students added.')},
+  tplM(){save('Mark_sheet_format.xlsx',[['Marks',[['Register No','Student Name',...TESTS],...cls(wid()).students.map(s=>[s.r,s.n,...s.m.map(v=>v??'')])]]])},
+  mine(){save(isOffice(me)?`AD23631_${nm(workCls).replace(/[^A-Za-z0-9]+/g,'_')}_marks.xlsx`:'AD23631_my_marks.xlsx',[['Marks',[['Register No','Student Name',...TESTS,...HT],...cls(wid()).students.map(s=>[s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)])]]])},
+  sample(){setClass({...cls(wid()),students:Array.from({length:10},(_,i)=>({r:'SAMPLE'+String(i+1).padStart(3,'0'),n:'Sample student '+(i+1),m:Array(7).fill(null)}))},'10 sample students added.')},
   staffMarks(){
     if(!seesAll())return;const on=STAFF.filter(i=>cls(i).students.length);if(!on.length){toast('No faculty member has uploaded a student list yet.');return}
     const avg=a=>a.length?r1(a.reduce((x,y)=>x+y,0)/a.length):'',marks=s=>[...s.m.map(v=>v??''),...totals(s.m)],used=new Set(['summary','consolidated marks']);
@@ -570,7 +677,14 @@ const acts={
   planMake(){const rows=makePlan(syl());if(!rows.length){toast('Add the syllabus first: upload its PDF or type the units.');return}
     const h=rows.reduce((a,r)=>a+ +r.h,0),go=()=>setGen('plan',{...plan(),rows},`Lesson plan created: ${rows.length} sessions, ${h} hours.`,true);
     plan().rows.length?ask('Replace the lesson plan?',`The ${plan().rows.length} sessions now in the plan are replaced with ${rows.length} made from the syllabus.`,'Replace plan',go):go()},
-  backup(){const c=S.config;save('AD23631_database.xlsx',[['Faculty',[['id','Faculty','Section','Students'],...STAFF.map(i=>[i,nm(i),cls(i).section,cls(i).students.length])]],['Marks',[['id','Faculty','Register No','Student Name',...TESTS,...HT],...STAFF.flatMap(i=>cls(i).students.map(s=>[i,nm(i),s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)]))]],['Settings',[['catMax','quizMax','catW','quizW'],[c.catMax,c.quizMax,c.catW,c.quizW]]]])}
+  batchAuto:autoBatch,
+  projForm(){const inB=batched(proj(wid()));save('AD23631_project_sheet.xlsx',[['Projects',[PH,...projRows(wid()),...cls(wid()).students.filter(s=>!inB.has(rk(s.r))).map(s=>['',s.r,s.n,'','','','',''])]]])},
+  projAll(){save('AD23631_mini_projects.xlsx',[['Mini projects',[['Faculty','Section',...PH],...STAFF.flatMap(i=>projRows(i).map(r=>[nm(i),cls(i).section||'',...r]))]]])},
+  analysisOut(){const sets=[['All classes',STAFF],...STAFF.filter(i=>cls(i).students.length).map(i=>[nm(i),[i]])];
+    save('AD23631_result_analysis.xlsx',[['Summary',[['Class','Test','Out of','Students','Wrote','Absent','Passed','Below pass mark','Pass %','Average','Highest','Lowest'],...sets.flatMap(([l,ids])=>TN.map((t,k)=>{const x=stat(ids,k);return[l,t,aMax(k),x.n,x.on.length,k===7?'':x.ab.length,x.ok.length,x.low.length,x.pct??'',x.avg??'',x.hi??'',x.lo??'']}))]],
+      ['Mark ranges',[['Class','Test',...BANDS.map((f,i)=>i===6?'Below 40%':i?`${f} to ${f+9}%`:'90 to 100%')],...sets.flatMap(([l,ids])=>TN.map((t,k)=>[l,t,...bandsOf(stat(ids,k).on,k)]))]],
+      ['Need support',[['Faculty','Register No','Student Name','Test','Mark','Out of'],...STAFF.flatMap(i=>TN.flatMap((t,k)=>{const x=stat([i],k);return[...x.low,...x.ab].map(y=>[nm(i),y.s.r,y.s.n,t,y.v,aMax(k)])}))]]])},
+  backup(){const c=S.config;save('AD23631_database.xlsx',[['Faculty',[['id','Faculty','Section','Students'],...STAFF.map(i=>[i,nm(i),cls(i).section,cls(i).students.length])]],['Marks',[['id','Faculty','Register No','Student Name',...TESTS,...HT],...STAFF.flatMap(i=>cls(i).students.map(s=>[i,nm(i),s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)]))]],['Settings',[['catMax','quizMax','catW','quizW','passPct','projMax'],[c.catMax,c.quizMax,c.catW,c.quizW,c.passPct,c.projMax]]],['Projects',[['id','Faculty',...PH],...STAFF.flatMap(i=>projRows(i).map(r=>[i,nm(i),...r]))]]])}
 };
 $(document).on('click','[data-act]',function(){acts[this.dataset.act]()});
 
