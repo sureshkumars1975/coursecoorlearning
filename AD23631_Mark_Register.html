@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AD23631 course mark register</title>
-<meta name="claude:search" content="Course mark register for AD23631 Data Privacy and Security. Five faculty, the HOD and an admin register, are verified by the coordinator and log in separately; the HOD and admin see all faculty files and download the consolidated marks. Faculty log in to upload student lists and CAT and quiz marks from Excel. A General tab holds the shared syllabus, lesson plan, notes of lesson and course materials, which all faculty can add to and the coordinator can lock or hide. Navy and gold, with a 3D padlock login page and a 3D upload map. Also known as an internal marks portal or course coordination app.">
+<meta name="claude:search" content="Course mark register for AD23631 Data Privacy and Security. Five faculty, the HOD and an admin register, are verified by the coordinator and log in separately; everyone verified can see all classes and download the consolidated marks, and faculty edit only their own class. Faculty log in to upload student lists and CAT and quiz marks from Excel. A General tab holds the shared syllabus, lesson plan, notes of lesson and course materials, which all faculty can add to and the coordinator can lock or hide. Navy and gold, with a 3D padlock login page and a 3D upload map. Also known as an internal marks portal or course coordination app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
 <style>
@@ -87,7 +87,7 @@ else{
 /* ---------- Course setup ---------- */
 const STAFF=['s1','s2','s3','s4','s5'];            // s1 is the course coordinator
 const OFFICE={hod:'HOD',admin:'Admin'},ACCOUNTS=[...STAFF,...Object.keys(OFFICE)]; // office accounts have no class of their own
-const isOffice=id=>id in OFFICE,seesAll=()=>me==='s1'||isOffice(me),manages=()=>me==='s1'||me==='admin'; // see and download everything; verify logins and change settings
+const isOffice=id=>id in OFFICE,seesAll=()=>!!me,manages=()=>me==='s1'||me==='admin',seesHidden=()=>manages()||isOffice(me); // everyone logged in sees and downloads all classes; verify logins and change settings; see General pages hidden from faculty
 const DEFAULTS={names:['Dr. Suresh Kumar S','Mr. Rajesh T','Mrs. Kiruthika S','Ms. Santha N','Ms. Amreetha S'],catMax:75,quizMax:10,catW:75,quizW:25,v:2};
 const TESTS=['CAT1','CAT2','Quiz1','Quiz2','Quiz3','Quiz4','Quiz5'];
 const S={config:{...DEFAULTS},accounts:{},classes:{},general:{},notes:{}};
@@ -189,7 +189,7 @@ $(document).on('submit','#gf',async e=>{
   }finally{busy=false}
 });
 function logout(){me=null;try{sessionStorage.removeItem(KEY)}catch(e){}gate='login';hideToast();drawGate()}
-function enter(){noteEd=null;sylEd=false;noteOpen.clear();tab=seesAll()?'over':'marks';report='';$('#door').hide();stop3d();$('#app').prop('hidden',false);draw()}
+function enter(){noteEd=null;sylEd=false;noteOpen.clear();tab=seesHidden()?'over':'marks';report='';$('#door').hide();stop3d();$('#app').prop('hidden',false);draw()}
 
 /* ---------- Marks arithmetic ---------- */
 const has=v=>v!==null&&v!==undefined&&v!=='';
@@ -202,7 +202,7 @@ function parseMark(v,i,c=S.config){if(!has(v)||String(v).trim()==='')return null
 /* ---------- Screens ---------- */
 function draw(){
   stop3d();$('#who').text(nm(me)+(me==='s1'?' (coordinator)':''));
-  const T=me==='s1'?[['over','Overview'],['verify','Verify faculty'],['students','My students'],['marks','My marks'],['all','All marks'],['files','Faculty files'],['general','General'],['setup','Settings']]:isOffice(me)?[['over','Overview'],['all','All marks'],['files','Faculty files'],['general','General'],...(manages()?[['verify','Verify faculty'],['setup','Settings']]:[])]:[['students','Student list'],['marks','Marks'],...(GEN.some(g=>shown(g[0]))?[['general','General']]:[])];
+  const T=me==='s1'?[['over','Overview'],['verify','Verify faculty'],['students','My students'],['marks','My marks'],['all','All marks'],['files','Faculty files'],['general','General'],['setup','Settings']]:isOffice(me)?[['over','Overview'],['all','All marks'],['files','Faculty files'],['general','General'],...(manages()?[['verify','Verify faculty'],['setup','Settings']]:[])]:[['students','My students'],['marks','My marks'],['over','Overview'],['all','All marks'],['files','Faculty files'],...(GEN.some(g=>shown(g[0]))?[['general','General']]:[])];
   if(!T.some(t=>t[0]===tab))tab=T[0][0]; // General was switched off while open
   const wait=ACCOUNTS.filter(i=>S.accounts[i]&&!S.accounts[i].verified).length;
   $('#tabs').html(T.map(([k,l])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${l}${k==='verify'&&wait?` (${wait})`:''}</button>`).join(''));
@@ -221,7 +221,7 @@ function over(){
   mapScene();
 }
 function verify(){
-  $('#view').html(`<h1>Verify faculty</h1><p>Faculty, the HOD and the admin can log in only after you verify the registration. The HOD and the admin can see every class, so check with the person before you verify.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Status</th><th>Action</th></tr></thead><tbody>${ACCOUNTS.map(id=>{const a=S.accounts[id];return `<tr><td>${esc(nm(id))}</td><td>${!a?'Not registered':a.verified?'Verified':'<strong>Waiting for you</strong>'}</td><td>${!a||id==='s1'||id===me?'':`<div class="acts">${a.verified?'':`<button class="btn btn-gold" data-verify="${id}">Verify</button>`}<button class="btn btn-line" data-reset="${id}">${a.verified?'Reset login':'Reject'}</button></div>`}</td></tr>`}).join('')}</tbody></table></div><p class="small-note">If someone forgets a password, reset the login and ask them to register again. Their students and marks are kept.</p>`);
+  $('#view').html(`<h1>Verify faculty</h1><p>Faculty, the HOD and the admin can log in only after you verify the registration. Everyone you verify can see and download the marks of every class, so check with the person first.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Status</th><th>Action</th></tr></thead><tbody>${ACCOUNTS.map(id=>{const a=S.accounts[id];return `<tr><td>${esc(nm(id))}</td><td>${!a?'Not registered':a.verified?'Verified':'<strong>Waiting for you</strong>'}</td><td>${!a||id==='s1'||id===me?'':`<div class="acts">${a.verified?'':`<button class="btn btn-gold" data-verify="${id}">Verify</button>`}<button class="btn btn-line" data-reset="${id}">${a.verified?'Reset login':'Reject'}</button></div>`}</td></tr>`}).join('')}</tbody></table></div><p class="small-note">If someone forgets a password, reset the login and ask them to register again. Their students and marks are kept.</p>`);
 }
 $(document).on('click','[data-verify]',function(){if(!manages())return;const id=this.dataset.verify;const p=put('accounts',id,{...S.accounts[id],verified:true});draw();saved(p,nm(id)+' can log in now.')});
 $(document).on('click','[data-reset]',function(){if(!manages())return;const id=this.dataset.reset;ask('Remove this login?',nm(id)+' will have to register again. Students and marks are kept.','Remove login',()=>{put('accounts',id,null);draw()})});
@@ -262,11 +262,11 @@ function all(){
 function fillAll(){const f=$('#ff').val(),q=$('#fq').val().trim().toLowerCase();let n=0;const h=STAFF.filter(i=>!f||i===f).flatMap(id=>cls(id).students.filter(s=>!q||(s.r+' '+s.n).toLowerCase().includes(q)).map(s=>{n++;return `<tr><td>${esc(s.r)}</td><td>${esc(s.n)}</td><td>${esc(nm(id))}</td>${TESTS.map((_,i)=>`<td class="num">${esc(s.m[i]??'–')}</td>`).join('')}${cells(s.m)}</tr>`})).join('');$('#rows').html(h);$('#cnt').text(n===1?'1 student':n+' students')}
 $(document).on('input change','#ff,#fq',fillAll);
 
-/* everything the faculty have added, in one place, for the coordinator, HOD and admin */
+/* everything the faculty have added, in one place */
 function files(){
   const p=held('plan'),s=held('syllabus'),web=u=>/^https:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(u)}</a>`:'';
-  const docs=[...(s?.file?[['Syllabus','Syllabus',s.by,fileLink(s.file)]]:[]),...(p?.file?[['Lesson plan','Lesson plan',p.by,fileLink(p.file)]]:[]),
-    ...noteList().filter(n=>n.file||n.l).map(n=>['Notes of lesson',n.t,n.by,(n.file?fileLink(n.file):'')+linkHtml(n.l)]),...mats().items.map(x=>['Subject content',x.t,x.by,x.asset?fileLink(x):web(x.url)])];
+  const see=k=>seesHidden()||shown(k),docs=[...(s?.file&&see('syllabus')?[['Syllabus','Syllabus',s.by,fileLink(s.file)]]:[]),...(p?.file&&see('plan')?[['Lesson plan','Lesson plan',p.by,fileLink(p.file)]]:[]),
+    ...noteList().filter(n=>see('notes')&&(n.file||n.l)).map(n=>['Notes of lesson',n.t,n.by,(n.file?fileLink(n.file):'')+linkHtml(n.l)]),...(see('material')?mats().items:[]).map(x=>['Subject content',x.t,x.by,x.asset?fileLink(x):web(x.url)])];
   $('#view').html(`<h1>Faculty files</h1><p>Student lists and marks of each class, and every file and link added in General.</p>
   <h2>Class files</h2><div class="table-responsive mb-4"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Section</th><th class="num">Students</th><th class="num">Marks entered</th><th>File</th></tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length,g=TESTS.reduce((a,_,k)=>a+filled(c,k),0);return `<tr><td>${esc(nm(id))}</td><td>${esc(c.section)||'–'}</td><td class="num">${n}</td><td class="num">${n?g+'/'+n*TESTS.length:'–'}</td><td>${n?`<div class="acts"><button class="btn btn-navy" data-seeclass="${id}">View</button><button class="btn btn-line" data-getclass="${id}">Download (.xlsx)</button></div>`:'No student list yet'}</td></tr>`}).join('')}</tbody></table></div>
   <h2>Shared files and links</h2>${docs.length?`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Page</th><th>Title</th><th>Last changed by</th><th>File or link</th></tr></thead><tbody>${docs.map(([a,t,by,f])=>`<tr><td>${a}</td><td>${esc(t)}</td><td>${by?esc(nm(by)):'–'}</td><td><div class="acts align-items-center">${f}</div></td></tr>`).join('')}</tbody></table></div>`:'<p>No files or links have been added in General yet.</p>'}`);
@@ -369,7 +369,7 @@ $('#look').on('hidden.bs.modal',()=>{const b=$('#lookb')[0];b.dataset.id='';b.re
 const linksOf=t=>String(t||'').split(/\s+/).filter(Boolean).map(u=>/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u);
 const linkHtml=t=>linksOf(t).filter(u=>/^https:\/\//i.test(u)).map(u=>`<div class="py-1" style="overflow-wrap:anywhere"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join('');
 function general(){
-  const boss=manages(),tabs=GEN.filter(g=>seesAll()||shown(g[0]));if(!tabs.some(g=>g[0]===sub))sub=tabs[0][0];
+  const boss=manages(),tabs=GEN.filter(g=>seesHidden()||shown(g[0]));if(!tabs.some(g=>g[0]===sub))sub=tabs[0][0];
   const name=GEN.find(g=>g[0]===sub)[1];
   $('#view').html(`<h1>${name}</h1><p>Common to all five classes. ${(S.config.edit||{})[sub]!==false?'Every faculty member can add to it and change it.':boss?'Only the coordinator and the admin can change this page.':'Only the course coordinator can change this page.'}</p>
   <div class="acts sub">${tabs.map(([k,l])=>`<button class="btn btn-line" data-sub="${k}" aria-pressed="${k===sub}">${l}${boss&&!shown(k)?' (off)':''}</button>`).join('')}</div>
