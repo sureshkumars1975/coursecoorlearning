@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<title>AD23631 course mark register</title>
+<meta name="claude:search" content="Course mark register for AD23631 Data Privacy and Security. Five faculty, the HOD and an admin register, are verified by the coordinator and log in separately; the HOD and admin see all faculty files and download the consolidated marks. Faculty log in to upload student lists and CAT and quiz marks from Excel. A General tab holds the shared syllabus, lesson plan, notes of lesson and course materials, which all faculty can add to and the coordinator can lock or hide. Navy and gold, with a 3D padlock login page and a 3D upload map. Also known as an internal marks portal or course coordination app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<style>
+:root{color-scheme:light;--navy:#0f2557;--deep:#091a40;--gold:#e0a526;--ink:#17203a;--line:#d5dae6;--bs-primary:#0f2557;--bs-body-color:#17203a;--bs-body-font-family:Calibri,Carlito,"Segoe UI",sans-serif;--bs-link-color-rgb:15,37,87}
+*{min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font-size:17px;overflow-x:clip}
+h1,h2,h3{font-family:Cambria,Caladea,Georgia,serif;font-weight:700;color:var(--navy)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08}h2{font-size:26px}h3{font-size:20px}
+.btn{min-height:44px;border-radius:6px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover,.btn-navy:active{background:#1c3a7d!important;color:#fff!important}
+.btn-gold{background:var(--gold);color:#1d1503;font-weight:700}.btn-gold:hover,.btn-gold:active{background:#efb93f!important;color:#1d1503!important}
+.btn-line{border:1px solid var(--navy);color:var(--navy);background:#fff}.btn-line:hover{background:#eaeef8}
+.form-control,.form-select{min-height:44px;font-size:16px;border-color:#8f9ab4}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:2px}
+.small-note{font-size:15px;color:#4b5674}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#door{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh}
+#scene{background:var(--navy);color:#fff;position:relative;display:flex;flex-direction:column;overflow:hidden}
+#scene h1{color:#fff;margin:0 0 8px}#scene .t{padding:clamp(20px,4vw,48px) clamp(20px,4vw,48px) 0;position:relative;z-index:1}
+#lock{flex:1;min-height:300px;width:100%}#lock canvas{display:block}
+#scene .f{padding:0 clamp(20px,4vw,48px) 28px;margin:0;font-size:16px}
+#gate{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+#gate>div{width:100%;max-width:430px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--navy);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.sw button{border:0;background:#fff;color:var(--navy);min-height:46px;font-size:17px}.sw button[aria-pressed=true]{background:var(--navy);color:#fff}
+@media(max-width:800px){#door{grid-template-columns:minmax(0,1fr)}#lock{min-height:230px;height:230px;flex:none}#scene .f{display:none}}
+</style>
+<main id="door">
+  <section id="scene">
+    <div class="t"><h1>Data Privacy and Security</h1><div>AD23631 course mark register</div></div>
+    <div id="lock" aria-hidden="true"></div>
+    <p class="f">Rajalakshmi Engineering College, Department of AI &amp; DS<br>Course coordinator: Dr. Suresh Kumar S</p>
+  </section>
+  <section id="gate"><div id="gatebox"><p>Opening the register…</p></div></section>
+</main>
+<style>
+#bar{background:var(--navy);color:#fff}#bar .in{max-width:1240px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+#bar b{font:700 20px Cambria,Caladea,Georgia,serif}#bar .who{margin-inline-start:auto}
+#tabs{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto;padding:0 16px}
+#tabs button{flex:none;border:0;background:transparent;color:#fff;padding:10px 16px;min-height:46px;border-radius:6px 6px 0 0}#tabs button[aria-current=page]{background:#fff;color:var(--navy);font-weight:700}
+#view{max-width:1240px;margin:auto;padding:28px 16px 64px}
+#map{height:clamp(300px,44vw,470px);background:var(--deep);margin:0 calc(50% - 50vw);touch-action:pan-y;cursor:grab}#map canvas{display:block}
+.tall{max-height:78vh;overflow:auto;scroll-padding:80px 0 0 150px}.tall th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px var(--line)}.tall tr>:first-child{position:sticky;left:0;z-index:1}.tall th:first-child{z-index:3}
+.table{font-size:16px;font-variant-numeric:tabular-nums}.table th{color:var(--navy);vertical-align:bottom}.num{text-align:right}
+.mk{width:68px;min-height:44px;text-align:right;border:1px solid #a9b2c8;border-radius:5px;padding:4px 8px;font-size:16px;background:#fff;color:var(--ink)}.mk.bad{border:2px solid #b3261e;background:#fff0ee}
+.ass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ass>div{background:#fff;padding:14px}.ass strong{font-size:19px;color:var(--navy)}.ass .btn{width:100%;margin-top:8px}
+.meter{height:7px;background:#e3e7f0;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--gold)}.meter i.full{background:#2a7d5f}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.sub{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}.sub [aria-pressed=true]{background:var(--navy);color:#fff}
+.form-switch{min-height:44px;display:flex;align-items:center;gap:10px}.form-switch input{width:44px!important;height:24px;margin-top:0!important}
+.note{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;padding:0 16px}.note summary{min-height:48px;padding:11px 0;font-weight:700;overflow-wrap:anywhere;cursor:pointer}.note h3{margin:12px 0 4px}
+.pdf{height:min(80vh,900px);overflow:auto;background:#e6e9f1;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:24px}.pdf canvas,.pdf img{display:block;width:100%;background:#fff}.pdf .pg{max-width:1000px;margin:0 auto 12px;background:#fff}#look .pdf{height:calc(100vh - 110px);margin:0}
+.unit{border-top:1px solid var(--line);padding:16px 0}.unit p,.pre{white-space:pre-line;overflow-wrap:anywhere;max-width:80ch}
+#toast{position:fixed;inset:auto 16px 16px;max-width:620px;margin:auto;background:var(--deep);color:#fff;padding:14px 18px;border-radius:8px;z-index:2000;display:flex;gap:16px;align-items:center;box-shadow:0 6px 24px #0005}#toast[hidden]{display:none}
+#toast span{flex:1}#rep{white-space:pre-line}
+@media(max-width:600px){.table{font-size:15px}}
+@media print{#bar,#toast,#map,.acts,.ass{display:none!important}.tall,.table-responsive{max-height:none;overflow:visible}.tall th,.tall tr>:first-child{position:static}.mk{border:0;width:auto;max-width:60px;padding:0}}
+</style>
+<div id="app" hidden>
+  <header id="bar"><div class="in"><b>AD23631 mark register</b><span class="who" id="who"></span><button class="btn btn-gold" data-act="logout">Log out</button></div><nav id="tabs" aria-label="Sections"></nav></header>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status" hidden><span></span><button class="btn btn-gold" id="undo">Undo</button><button class="btn text-white" id="shut" aria-label="Close message">Close</button></div>
+<div class="modal" id="ask" tabindex="-1" aria-labelledby="askt"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body p-4"><h2 id="askt"></h2><p id="askm"></p><div class="acts"><button class="btn btn-navy" id="yes"></button><button class="btn btn-line" data-bs-dismiss="modal">Cancel</button></div></div></div></div></div>
+<div class="modal" id="look" tabindex="-1" aria-labelledby="lookt"><div class="modal-dialog modal-fullscreen"><div class="modal-content"><div class="modal-body p-3"><div class="d-flex align-items-center gap-3 mb-3"><h2 class="m-0 me-auto text-truncate" id="lookt"></h2><button class="btn btn-navy" data-bs-dismiss="modal">Close</button></div><div class="pdf" id="lookb" tabindex="0"></div></div></div></div></div>
+<input type="file" id="file" accept=".xls,.xlsx,.csv" hidden aria-label="Choose Excel file">
+<input type="file" id="mfile" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.txt,.md,.csv" hidden aria-label="Choose material file">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(!window.jQuery||!window.bootstrap||!window.XLSX)document.getElementById('gatebox').textContent='This app needs an internet connection to load. Connect and reload the page.';
+else{
+/* ---------- Course setup ---------- */
+const STAFF=['s1','s2','s3','s4','s5'];            // s1 is the course coordinator
+const OFFICE={hod:'HOD',admin:'Admin'},ACCOUNTS=[...STAFF,...Object.keys(OFFICE)]; // office accounts have no class of their own
+const isOffice=id=>id in OFFICE,seesAll=()=>me==='s1'||isOffice(me),manages=()=>me==='s1'||me==='admin'; // see and download everything; verify logins and change settings
+const DEFAULTS={names:['Dr. Suresh Kumar S','Mr. Rajesh T','Mrs. Kiruthika S','Ms. Santha N','Ms. Amreetha S'],catMax:75,quizMax:10,catW:75,quizW:25,v:2};
+const TESTS=['CAT1','CAT2','Quiz1','Quiz2','Quiz3','Quiz4','Quiz5'];
+const S={config:{...DEFAULTS},accounts:{},classes:{},general:{},notes:{}};
+const GEN=[['syllabus','Syllabus'],['plan','Lesson plan'],['notes','Notes of lesson'],['material','Subject content']]; // shared pages of the General tab
+let me=null,tab='',mode='',DB=null,gate='login',undoFn=null,report='';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const copy=o=>JSON.parse(JSON.stringify(o));
+const nm=id=>isOffice(id)?(S.config[id]?`${S.config[id]} (${OFFICE[id]})`:OFFICE[id]):S.config.names[STAFF.indexOf(id)]||id;
+const cls=id=>S.classes[id]||{section:'',students:[]};
+const maxOf=i=>i<2?S.config.catMax:S.config.quizMax;
+const r1=n=>Math.round(n*10)/10;
+
+/* ---------- Storage: shared database when hosted, this browser otherwise ---------- */
+const KEY='ad23631-register-v1',pending={},chain={};
+function local(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S.config,d.config);S.accounts=d.accounts||{};S.classes=d.classes||{};S.general=d.general||{};S.notes=d.notes||{};
+  // settings saved before CAT became 75: move the old default of 100, unless a higher mark is already entered
+  if(d.config&&!d.config.v&&S.config.catMax===100&&!Object.values(S.classes).some(c=>c.students.some(s=>s.m.slice(0,2).some(m=>m>75))))S.config.catMax=75}catch(e){}}
+function put(kind,id,val){                          // val null = delete
+  if(kind==='config')S.config=val;else if(val)S[kind][id]=val;else delete S[kind][id];
+  if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(S));return Promise.resolve(true)}catch(e){toast('Not saved: this browser is blocking storage.');return Promise.resolve(false)}}
+  const p=kind+'/'+id,data=val&&copy(val);pending[p]=(pending[p]||0)+1;
+  return chain[p]=(chain[p]||Promise.resolve()).then(()=>data?DB.doc(p).set(data):DB.doc(p).delete()).then(()=>true,e=>{toast('Not saved. You may have view-only access to this register. Reload and try again.');return false}).finally(()=>pending[p]--);
+}
+function openShared(){
+  let left=5,done=false;const seen={};
+  const fail=()=>{if(!done){done=true;offline()}};
+  const timer=setTimeout(fail,12000);
+  for(const kind of ['config','accounts','classes','general','notes'])DB.collection(kind).onSnapshot(q=>{
+    let ch=false;
+    if(kind==='config'){const d=q.docs.find(x=>x.id==='course');if(d&&!pending['config/course']){const n={...DEFAULTS,...copy(d.data())};if(JSON.stringify(n)!==JSON.stringify(S.config)){S.config=n;ch=true}}}
+    else{const next={};q.docs.forEach(d=>next[d.id]=copy(d.data()));
+      for(const id of kind==='notes'?new Set([...Object.keys(next),...Object.keys(S.notes)]):kind==='general'?GEN.map(g=>g[0]):kind==='accounts'?ACCOUNTS:STAFF){if(pending[kind+'/'+id])continue;const a=JSON.stringify(sortK(next[id])),b=JSON.stringify(sortK(S[kind][id]));if(a!==b){ch=true;if(next[id])S[kind][id]=next[id];else delete S[kind][id]}}}
+    if(!seen[kind]&&!(q.metadata&&q.metadata.fromCache&&!q.docs.length)){seen[kind]=1;left--}
+    if(!left&&!done){done=true;clearTimeout(timer);mode='shared';start()}
+    else if(done&&mode==='shared'&&ch)refresh();
+  },fail);
+}
+function sortK(o){return o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.keys(o).sort().map(k=>[k,sortK(o[k])])):Array.isArray(o)?o.map(sortK):o}
+let stale=false;
+function refresh(){const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&!/file|checkbox/.test(a.type)){stale=true;return}stale=false;if(me&&!(S.accounts[me]||{}).verified){logout();return}
+  // keep what the user has typed or filtered, and the scroll position, across the redraw
+  const keep=$('#gatebox,#view').find('input[id],select[id],textarea[id]').get().filter(x=>x.id!=='sec'&&(x.tagName==='SELECT'?x.value:x.value!==x.defaultValue)).map(x=>[x.id,x.value]),y=scrollY,o=$('.tall')[0],pos=o&&[o.scrollLeft,o.scrollTop];
+  me?draw():drawGate();
+  keep.forEach(([id,v])=>{const x=document.getElementById(id);if(!x)return;if(x.tagName==='SELECT'&&![...x.options].some(p=>p.value===v&&!p.disabled))return;x.value=v});
+  if($('#fq').length)fillAll();$('#nq').trigger('input');
+  const n=$('.tall')[0];if(n&&pos){n.scrollLeft=pos[0];n.scrollTop=pos[1]}scrollTo(0,y)}
+$(document).on('focusout',()=>setTimeout(()=>{if(stale)refresh()},300)); // long enough for a click on a button to finish first
+window.addEventListener('storage',e=>{if(mode==='local'&&e.key===KEY){local();refresh()}}); // another tab saved: do not overwrite it with old data
+function offline(){$('#gatebox').html(`<h2>Shared register not reachable</h2><p>Sign in to Claude and check that this page was shared with you, then reload. You can also use the app with data kept only in this browser.</p><button class="btn btn-navy" data-act="uselocal">Use this browser only</button>`)}
+async function boot(){
+  if(!(window.claude&&claude.use)){mode='local';local();start();return}
+  const t=new Promise(r=>setTimeout(()=>r(null),12000));
+  try{DB=await Promise.race([claude.use('db'),t])}catch(e){DB=null}
+  if(!DB){offline();return}
+  openShared();
+  claude.use('assets').then(a=>{FILES=a;if(a&&me&&tab==='general')refresh()},()=>{});
+}
+function start(){if(mode==='local'&&!FILES)FILES=localFiles();try{const u=sessionStorage.getItem(KEY);if(u&&S.accounts[u]?.verified)me=u}catch(e){}me?enter():drawGate()}
+
+/* ---------- Passwords ---------- */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hash(pw,salt){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:150000,hash:'SHA-256'},k,256))}
+
+/* ---------- Login and registration ---------- */
+function drawGate(msg=''){
+  $('#app').prop('hidden',true);$('#door').show();
+  const reg=gate==='register',first=!S.accounts.s1;
+  const opts=ACCOUNTS.map(id=>{const a=S.accounts[id];const off=reg?!!a||(first&&id!=='s1'):!a;return `<option value="${id}" ${off?'disabled':''}>${esc(nm(id))}${reg&&a?' (registered)':!reg&&a&&!a.verified?' (awaiting verification)':''}</option>`}).join('');
+  $('#gatebox').html(`<div class="sw"><button data-gate="login" aria-pressed="${!reg}">Log in</button><button data-gate="register" aria-pressed="${reg}">Register</button></div>
+  <h2>${reg?'Register':'Log in'}</h2>
+  <p class="small-note">${first?'The course coordinator registers first. Other faculty, the HOD and the admin can register after that.':reg?'The coordinator verifies each registration before the first log in.':'Use the password you chose when you registered.'}</p>
+  <form id="gf"><label class="form-label" for="gid">Name</label><select class="form-select mb-3" id="gid" required><option value="">Choose your name</option>${opts}</select>
+  <label class="form-label" for="gpw">Password</label><input class="form-control mb-3" type="password" id="gpw" required minlength="8" autocomplete="${reg?'new-password':'current-password'}">
+  ${reg?'<label class="form-label" for="gp2">Type the password again</label><input class="form-control mb-2" type="password" id="gp2" required autocomplete="new-password"><p class="small-note">At least 8 characters. Do not reuse your email or college password.</p>':''}
+  <button class="btn btn-gold w-100 mt-2">${reg?'Register':'Log in'}</button><p id="gmsg" class="mt-3 fw-bold" role="alert">${esc(msg)}</p></form>
+  <p class="small-note">${mode==='shared'?'Data is saved in the shared register.':'Data is saved in this browser on this computer only.'}</p>`);
+  lockScene();
+}
+$(document).on('click','[data-gate]',function(){gate=this.dataset.gate;drawGate()});
+let busy=false;
+$(document).on('submit','#gf',async e=>{
+  e.preventDefault();if(busy)return;const id=$('#gid').val(),pw=$('#gpw').val(),say=t=>$('#gmsg').text(t);
+  if(!window.crypto?.subtle){say('Open this page over https or as a file. Passwords cannot be protected on a plain http address.');return}
+  busy=true;
+  try{
+    if(gate==='register'){
+      if(pw!==$('#gp2').val()){say('The two passwords do not match.');return}
+      if(S.accounts[id]){say('This name is already registered.');return}
+      const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+      const ok=await put('accounts',id,{salt,hash:await hash(pw,salt),verified:id==='s1',at:new Date().toISOString()});
+      if(!ok){delete S.accounts[id];say('Registration was not saved.');return}
+      gate='login';drawGate(id==='s1'?'Registered. You can log in now.':`Registered. ${nm('s1')} must verify you before you log in.`);$('#gid').val(id);
+    }else{
+      const a=S.accounts[id];
+      if(!a||await hash(pw,a.salt)!==a.hash){say('That password is not correct.');return}
+      if(!a.verified){say('Your registration is waiting for the coordinator to verify it.');return}
+      me=id;try{sessionStorage.setItem(KEY,id)}catch(e){}enter();
+    }
+  }finally{busy=false}
+});
+function logout(){me=null;try{sessionStorage.removeItem(KEY)}catch(e){}gate='login';hideToast();drawGate()}
+function enter(){noteEd=null;sylEd=false;noteOpen.clear();tab=seesAll()?'over':'marks';report='';$('#door').hide();stop3d();$('#app').prop('hidden',false);draw()}
+
+/* ---------- Marks arithmetic ---------- */
+const has=v=>v!==null&&v!==undefined&&v!=='';
+const val=v=>v==='AB'?0:v;
+function total(m){if(!TESTS.every((_,i)=>has(m[i])))return null;const c=S.config,a=val(m[0])+val(m[1]),q=m.slice(2,7).reduce((s,v)=>s+val(v),0);
+  const cat=a/(2*c.catMax)*c.catW,quiz=q/(5*c.quizMax)*c.quizW;return{cat:r1(cat),quiz:r1(quiz),all:r1(cat+quiz)}}
+const filled=(c,i)=>c.students.filter(s=>has(s.m[i])).length;
+function parseMark(v,i,c=S.config){if(!has(v)||String(v).trim()==='')return null;if(/^(ab|a|absent)$/i.test(String(v).trim()))return 'AB';const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=(i<2?c.catMax:c.quizMax)?n:undefined}
+
+/* ---------- Screens ---------- */
+function draw(){
+  stop3d();$('#who').text(nm(me)+(me==='s1'?' (coordinator)':''));
+  const T=me==='s1'?[['over','Overview'],['verify','Verify faculty'],['students','My students'],['marks','My marks'],['all','All marks'],['files','Faculty files'],['general','General'],['setup','Settings']]:isOffice(me)?[['over','Overview'],['all','All marks'],['files','Faculty files'],['general','General'],...(manages()?[['verify','Verify faculty'],['setup','Settings']]:[])]:[['students','Student list'],['marks','Marks'],...(GEN.some(g=>shown(g[0]))?[['general','General']]:[])];
+  if(!T.some(t=>t[0]===tab))tab=T[0][0]; // General was switched off while open
+  const wait=ACCOUNTS.filter(i=>S.accounts[i]&&!S.accounts[i].verified).length;
+  $('#tabs').html(T.map(([k,l])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${l}${k==='verify'&&wait?` (${wait})`:''}</button>`).join(''));
+  ({over,verify,students,marks,all,files,general,setup})[tab]();
+}
+$(document).on('click','[data-tab]',function(){tab=this.dataset.tab;report='';noteEd=null;sylEd=false;draw();$('#tabs [aria-current]').trigger('focus')});
+const rep=()=>report?`<div class="alert alert-warning" id="rep" role="status">${esc(report)}</div>`:'';
+
+function over(){
+  const tot=STAFF.reduce((n,i)=>n+cls(i).students.length,0);
+  let got=0;STAFF.forEach(i=>TESTS.forEach((_,k)=>got+=filled(cls(i),k)));const pct=tot?Math.floor(got/(tot*7)*100):0;
+  $('#view').html(`<h1>${tot?`${pct}% of marks are in`:'No student lists uploaded yet'}</h1><p>${tot} students across ${STAFF.filter(i=>cls(i).students.length).length} of 5 classes. Each block rises as marks are entered; gold is in progress, green is complete. Drag to turn it.</p>
+  <div id="map" role="img" aria-label="3D map of marks uploaded by each faculty member. The table below gives the same figures."></div>
+  <div class="table-responsive mt-4"><table class="table"><thead><tr><th>Faculty</th><th class="num">Students</th>${TESTS.map(t=>`<th class="num">${t}</th>`).join('')}</tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length;return `<tr><td>${esc(nm(id))}${c.section?`<br><span class="small-note">${esc(c.section)}</span>`:''}</td><td class="num">${n}</td>${TESTS.map((_,k)=>`<td class="num">${n?filled(c,k)+'/'+n:'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+  <h2 class="mt-4">Excel database</h2><p>One workbook with every student, mark and course setting. Passwords and the General pages are not included.</p><div class="acts"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button><button class="btn btn-navy" data-act="backup">Download database (.xlsx)</button>${manages()?'<button class="btn btn-line" data-up="restore">Restore from database file</button>':''}</div><div class="mt-3">${rep()}</div>`);
+  mapScene();
+}
+function verify(){
+  $('#view').html(`<h1>Verify faculty</h1><p>Faculty, the HOD and the admin can log in only after you verify the registration. The HOD and the admin can see every class, so check with the person before you verify.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Status</th><th>Action</th></tr></thead><tbody>${ACCOUNTS.map(id=>{const a=S.accounts[id];return `<tr><td>${esc(nm(id))}</td><td>${!a?'Not registered':a.verified?'Verified':'<strong>Waiting for you</strong>'}</td><td>${!a||id==='s1'||id===me?'':`<div class="acts">${a.verified?'':`<button class="btn btn-gold" data-verify="${id}">Verify</button>`}<button class="btn btn-line" data-reset="${id}">${a.verified?'Reset login':'Reject'}</button></div>`}</td></tr>`}).join('')}</tbody></table></div><p class="small-note">If someone forgets a password, reset the login and ask them to register again. Their students and marks are kept.</p>`);
+}
+$(document).on('click','[data-verify]',function(){if(!manages())return;const id=this.dataset.verify;const p=put('accounts',id,{...S.accounts[id],verified:true});draw();saved(p,nm(id)+' can log in now.')});
+$(document).on('click','[data-reset]',function(){if(!manages())return;const id=this.dataset.reset;ask('Remove this login?',nm(id)+' will have to register again. Students and marks are kept.','Remove login',()=>{put('accounts',id,null);draw()})});
+
+function students(){
+  const c=cls(me),n=c.students.length;
+  $('#view').html(`<h1>${n?n+' students in your class':'Upload your student list'}</h1><p>Use an .xls or .xlsx file with the columns Register No and Student Name.</p>
+  <div class="acts mb-3"><button class="btn btn-gold" data-up="students">Upload student list</button><button class="btn btn-line" data-act="tplS">Download blank format</button>${n?'':'<button class="btn btn-line" data-act="sample">Try with 10 sample students</button>'}</div>${rep()}
+  <label class="form-label" for="sec">Class and section</label><input class="form-control mb-4" id="sec" style="max-width:280px" maxlength="40" value="${esc(c.section)}" placeholder="III AI &amp; DS A">
+  ${n?`<div class="table-responsive"><table class="table"><thead><tr><th>S.No</th><th>Register No</th><th>Student name</th></tr></thead><tbody>${c.students.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.r)}</td><td>${esc(s.n)}</td></tr>`).join('')}</tbody></table></div>`:''}`);
+}
+$(document).on('change','#sec',function(){if(undoFn)hideToast();put('classes',me,{...cls(me),section:this.value.trim()})});
+
+const assess=c=>TESTS.map((t,i)=>{const n=c.students.length,f=filled(c,i),p=n?f/n*100:0;const nums=c.students.map(s=>s.m[i]).filter(v=>typeof v==='number');return `<div><strong>${t}</strong> <span class="small-note">out of ${maxOf(i)}</span><div class="meter"><i class="${p===100?'full':''}" style="width:${p}%"></i></div><span class="small-note">${f}/${n} entered${nums.length?`, average ${r1(nums.reduce((a,b)=>a+b,0)/nums.length)}`:''}</span><button class="btn btn-navy" data-up="${i}">Upload ${t}</button></div>`}).join('');
+const cells=m=>{const t=total(m);return t?`<td class="num">${t.cat}</td><td class="num">${t.quiz}</td><td class="num"><strong>${t.all}</strong></td>`:'<td class="num">–</td><td class="num">–</td><td class="num">–</td>'};
+const totHead=()=>`<th class="num">CAT (${S.config.catW})</th><th class="num">Quiz (${S.config.quizW})</th><th class="num">Total (100)</th>`;
+function marks(){
+  const c=cls(me);
+  if(!c.students.length){$('#view').html('<h1>Upload your student list first</h1><p>Marks are matched to students by register number.</p><button class="btn btn-gold" data-tab="students">Go to student list</button>');return}
+  $('#view').html(`<h1>CAT and quiz marks</h1><p>Upload one test at a time, upload all seven together, or type in the table. Use AB for absent.</p>
+  <div class="ass mb-3" id="assess">${assess(c)}</div>
+  <div class="acts mb-3"><button class="btn btn-gold" data-up="all">Upload all marks in one file</button><button class="btn btn-line" data-act="tplM">Download mark sheet format</button><button class="btn btn-line" data-act="mine">Download my marks (.xlsx)</button></div>${rep()}
+  <div class="tall"><table class="table align-middle"><thead><tr><th>Register No</th><th>Student name</th>${TESTS.map((t,i)=>`<th class="num">${t}<br><span class="small-note">/${maxOf(i)}</span></th>`).join('')}${totHead()}</tr></thead><tbody>${c.students.map((s,r)=>`<tr data-r="${esc(s.r)}"><td>${esc(s.r)}</td><td>${esc(s.n)}</td>${TESTS.map((t,i)=>`<td class="num"><input class="mk" data-i="${i}" value="${esc(s.m[i]??'')}" aria-label="${t} for ${esc(s.n)}" autocomplete="off"></td>`).join('')}${cells(s.m)}</tr>`).join('')}</tbody></table></div><p class="small-note">The total appears when all seven marks are entered. Absent counts as 0.</p>`);
+}
+$(document).on('change','.mk',function(){
+  const i=+this.dataset.i,row=$(this).closest('tr'),c=copy(cls(me)),s=c.students.find(x=>x.r===row.attr('data-r'));if(!s)return;
+  const v=parseMark(this.value,i);
+  if(v===undefined){$(this).addClass('bad').attr('aria-invalid',true);toast(`${TESTS[i]} must be 0 to ${maxOf(i)}, or AB. The old mark is kept.`);return}
+  $(this).removeClass('bad').removeAttr('aria-invalid');this.value=v??'';s.m[i]=v;if(undoFn)hideToast(); // undoing the upload now would also lose this mark
+  put('classes',me,c);
+  row.children().slice(-3).remove();row.append(cells(s.m));$('#assess').html(assess(c));
+});
+$(document).on('keydown','.mk',function(e){if(!/^(Enter|ArrowDown|ArrowUp)$/.test(e.key))return;e.preventDefault();const r=$(this).closest('tr');(e.key==='ArrowUp'?r.prev():r.next()).find(`[data-i=${this.dataset.i}]`).trigger('focus').trigger('select')});
+
+function all(){
+  $('#view').html(`<h1>All marks</h1><div class="acts mb-3"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button></div><div class="row g-3 mb-3"><div class="col-sm-5"><label class="form-label" for="ff">Faculty</label><select class="form-select" id="ff"><option value="">All faculty</option>${STAFF.map(i=>`<option value="${i}">${esc(nm(i))}</option>`).join('')}</select></div><div class="col-sm-5"><label class="form-label" for="fq">Find a student</label><input class="form-control" id="fq" placeholder="Name or register number"></div></div><p id="cnt" role="status"></p><div class="tall"><table class="table"><thead><tr><th>Register No</th><th>Student name</th><th>Faculty</th>${TESTS.map(t=>`<th class="num">${t}</th>`).join('')}${totHead()}</tr></thead><tbody id="rows"></tbody></table></div>`);fillAll();
+}
+function fillAll(){const f=$('#ff').val(),q=$('#fq').val().trim().toLowerCase();let n=0;const h=STAFF.filter(i=>!f||i===f).flatMap(id=>cls(id).students.filter(s=>!q||(s.r+' '+s.n).toLowerCase().includes(q)).map(s=>{n++;return `<tr><td>${esc(s.r)}</td><td>${esc(s.n)}</td><td>${esc(nm(id))}</td>${TESTS.map((_,i)=>`<td class="num">${esc(s.m[i]??'–')}</td>`).join('')}${cells(s.m)}</tr>`})).join('');$('#rows').html(h);$('#cnt').text(n===1?'1 student':n+' students')}
+$(document).on('input change','#ff,#fq',fillAll);
+
+/* everything the faculty have added, in one place, for the coordinator, HOD and admin */
+function files(){
+  const p=held('plan'),s=held('syllabus'),web=u=>/^https:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(u)}</a>`:'';
+  const docs=[...(s?.file?[['Syllabus','Syllabus',s.by,fileLink(s.file)]]:[]),...(p?.file?[['Lesson plan','Lesson plan',p.by,fileLink(p.file)]]:[]),
+    ...noteList().filter(n=>n.file||n.l).map(n=>['Notes of lesson',n.t,n.by,(n.file?fileLink(n.file):'')+linkHtml(n.l)]),...mats().items.map(x=>['Subject content',x.t,x.by,x.asset?fileLink(x):web(x.url)])];
+  $('#view').html(`<h1>Faculty files</h1><p>Student lists and marks of each class, and every file and link added in General.</p>
+  <h2>Class files</h2><div class="table-responsive mb-4"><table class="table align-middle"><thead><tr><th>Faculty</th><th>Section</th><th class="num">Students</th><th class="num">Marks entered</th><th>File</th></tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length,g=TESTS.reduce((a,_,k)=>a+filled(c,k),0);return `<tr><td>${esc(nm(id))}</td><td>${esc(c.section)||'–'}</td><td class="num">${n}</td><td class="num">${n?g+'/'+n*TESTS.length:'–'}</td><td>${n?`<div class="acts"><button class="btn btn-navy" data-seeclass="${id}">View</button><button class="btn btn-line" data-getclass="${id}">Download (.xlsx)</button></div>`:'No student list yet'}</td></tr>`}).join('')}</tbody></table></div>
+  <h2>Shared files and links</h2>${docs.length?`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Page</th><th>Title</th><th>Last changed by</th><th>File or link</th></tr></thead><tbody>${docs.map(([a,t,by,f])=>`<tr><td>${a}</td><td>${esc(t)}</td><td>${by?esc(nm(by)):'–'}</td><td><div class="acts align-items-center">${f}</div></td></tr>`).join('')}</tbody></table></div>`:'<p>No files or links have been added in General yet.</p>'}`);
+}
+$(document).on('click','[data-seeclass]',function(){const id=this.dataset.seeclass;tab='all';draw();$('#ff').val(id);fillAll();$('#ff').trigger('focus')});
+$(document).on('click','[data-getclass]',function(){if(!seesAll())return;const id=this.dataset.getclass,c=cls(id);save(`AD23631_${shortN(id).replace(/[^a-z0-9]+/gi,'_')}_marks.xlsx`,[['Marks',[['S.No','Register No','Student Name',...TESTS,...HT],...c.students.map((s,k)=>[k+1,s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)])]]])});
+
+function setup(){
+  const c=S.config;
+  $('#view').html(`<h1>Settings</h1><form id="cf" style="max-width:640px"><h2>Marks</h2><p>CAT 1 and 2 together carry ${c.catW} and the five quizzes together carry ${c.quizW}, making 100.</p><div class="row g-3 mb-4">${[['catMax','Each CAT is out of'],['quizMax','Each quiz is out of'],['catW','CAT share of 100']].map(([k,l])=>`<div class="col-sm-4"><label class="form-label" for="${k}">${l}</label><input class="form-control" type="number" min="1" max="${k==='catW'?99:200}" required id="${k}" value="${c[k]}"></div>`).join('')}</div><h2>Faculty names</h2>${c.names.map((n,i)=>`<label class="form-label" for="n${i}">${i?'Faculty '+(i+1):'Course coordinator'}</label><input class="form-control mb-3" id="n${i}" required maxlength="60" value="${esc(n)}">`).join('')}<h2 class="mt-2">HOD and admin names</h2>${Object.entries(OFFICE).map(([k,l])=>`<label class="form-label" for="o${k}">${l} (optional)</label><input class="form-control mb-3" id="o${k}" maxlength="60" value="${esc(S.config[k])}">`).join('')}<button class="btn btn-gold">Save settings</button></form>`);
+}
+$(document).on('submit','#cf',e=>{e.preventDefault();const n={...S.config,catMax:+$('#catMax').val(),quizMax:+$('#quizMax').val(),catW:+$('#catW').val(),names:STAFF.map((_,i)=>$('#n'+i).val().trim()||DEFAULTS.names[i])};n.quizW=100-n.catW;Object.keys(OFFICE).forEach(k=>n[k]=$('#o'+k).val().trim());
+  const over=STAFF.some(id=>cls(id).students.some(s=>s.m.some((v,i)=>typeof v==='number'&&v>(i<2?n.catMax:n.quizMax))));
+  if(over){toast('Not saved: some marks already entered are higher than the new maximum.');return}
+  document.activeElement?.blur();const p=put('config','course',n);draw();saved(p,'Settings saved.')});
+
+/* ---------- General: syllabus, lesson plan, materials ---------- */
+let sylEd=false,noteEd=null;const noteOpen=new Set(); // note being written ({id,t,u}) and notes unfolded on screen
+let sub='syllabus',FILES=null,upTo='',sending=false; // FILES: file storage, only for people who can edit the hosted page
+const shown=k=>(S.config.general||{})[k]!==false;
+const can=k=>manages()||(!isOffice(me)&&(S.config.edit||{})[k]!==false); // may this person change the page
+const byLine=d=>d?.by?`<p class="small-note">Last changed by ${esc(nm(d.by))}${d.on?' on '+esc(new Date(d.on).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})):''}</p>`:'';
+const syl=()=>({units:[],objectives:'',labs:'',outcomes:'',books:'',...S.general.syllabus}),plan=()=>({rows:[],...S.general.plan}),mats=()=>({items:[],...S.general.material});
+const UNITS=['Unit 1','Unit 2','Unit 3','Unit 4','Unit 5'];
+const unitOpts=(first)=>`<option value="">${first}</option>`+UNITS.map(u=>`<option>${u}</option>`).join('');
+const isPdf=n=>/\.pdf$/i.test(n||''),canView=n=>/\.(pdf|png|jpe?g|gif|webp)$/i.test(n||'');
+const fileLink=f=>f&&/^[\w-]+$/.test(f.asset||'')?`${canView(f.name)?`<button class="btn btn-navy" data-look="${f.asset}" data-name="${esc(f.name)}">View</button>`:''}${mode==='shared'?`<a href="/_blob/${f.asset}" target="_blank" rel="noopener">Open</a>`:''}<button class="btn btn-line" data-get="${f.asset}" data-name="${esc(f.name)}">Download</button>`:'';
+function attached(k,f,boss){ // one PDF or image kept with the syllabus or the lesson plan
+  if(!f&&!(boss&&FILES))return '';
+  return `<div class="acts align-items-center mb-4">${f?`<strong>${esc(f.name)}</strong>${fileLink(f)}`:''}${boss&&FILES?`<button class="btn btn-line" data-send="${k}">${k==='syllabus'?(f?'Replace syllabus PDF':'Upload syllabus PDF'):f?'Replace file':'Attach a PDF'}</button>`:''}${boss&&f?`<button class="btn btn-line" data-unfile="${k}">Remove file</button>`:''}</div>`}
+/* files kept in this browser when the page is not hosted */
+function localFiles(){
+  if(!window.indexedDB)return null;
+  const run=(rw,f)=>new Promise((ok,no)=>{const o=indexedDB.open(KEY+'-files',1);o.onupgradeneeded=()=>o.result.createObjectStore('f');o.onerror=()=>no(Error('This browser is blocking file storage.'));
+    o.onsuccess=()=>{const t=o.result.transaction('f',rw?'readwrite':'readonly'),r=f(t.objectStore('f'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(Error('There is not enough space in this browser.'))}}});
+  return{async upload(b,{type}){const id='loc'+newId();await run(true,s=>s.put(new Blob([b],{type}),id));return{id}},delete:id=>run(true,s=>s.delete(id)),get:id=>run(false,s=>s.get(id))};
+}
+async function getFile(id){if(mode==='local'){const b=FILES&&await FILES.get(id);if(!b)throw Error('missing');return b}const r=await fetch('/_blob/'+id);if(!r.ok)throw Error('missing');return r.blob()}
+
+/* PDF display: pages are drawn with PDF.js, because the hosted page may not use the browser's own PDF frame */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',docs=new Map(),pdfTop={};let pdfLib=null;
+const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(Error('viewer'))};document.head.append(s)});
+function loadPdf(id){
+  pdfLib=pdfLib||addScript(PDFJS+'pdf.min.js').then(()=>addScript(PDFJS+'pdf.worker.min.js')).catch(e=>{pdfLib=null;throw e});
+  if(!docs.has(id)){const p=Promise.all([getFile(id).then(b=>b.arrayBuffer()),pdfLib]).then(([data])=>pdfjsLib.getDocument({data,isEvalSupported:false}).promise);docs.set(id,p);p.catch(()=>docs.delete(id))} // no eval: an uploaded PDF must not run code
+  return docs.get(id);
+}
+async function showFile(box,id,name){
+  const now=()=>box.isConnected&&box.dataset.id===id;box.dataset.id=id;box.textContent='Loading '+name+'…';
+  try{
+    if(!isPdf(name)){const url=URL.createObjectURL(await getFile(id));if(!now()){URL.revokeObjectURL(url);return}const im=new Image();im.alt=name;im.className='pg';im.onload=()=>URL.revokeObjectURL(url);im.src=url;box.replaceChildren(im);return}
+    const doc=await loadPdf(id),first=(await doc.getPage(1)).getViewport({scale:1});if(!now())return;
+    const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);paint(e.target)}}),{root:box,rootMargin:'600px'});
+    const paint=async d=>{const n=+d.dataset.n;try{const pg=await doc.getPage(n),v=pg.getViewport({scale:1}),w=d.clientWidth;if(!now()||!w)return;const c=document.createElement('canvas'),vp=pg.getViewport({scale:w/v.width*Math.min(2,devicePixelRatio||1)});c.width=vp.width;c.height=vp.height;c.setAttribute('role','img');c.setAttribute('aria-label',`Page ${n} of ${doc.numPages}`);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;d.style.aspectRatio='';d.replaceChildren(c)}catch(e){d.textContent=`Page ${n} could not be shown.`}};
+    box.replaceChildren(...Array.from({length:doc.numPages},(_,i)=>{const d=document.createElement('div');d.className='pg';d.dataset.n=i+1;d.style.aspectRatio=first.width+'/'+first.height;return d}));
+    box.scrollTop=pdfTop[id]||0;box.onscroll=()=>{if(now())pdfTop[id]=box.scrollTop};[...box.children].forEach(d=>seen.observe(d));
+  }catch(e){if(now())box.textContent=e?.name==='PasswordException'?'This PDF has a password, so it cannot be shown here. Upload a copy without a password.':e?.message==='viewer'?'The PDF viewer could not load. Check the internet connection and reload.':'This file could not be shown. Try Download.'}
+}
+/* read the college syllabus format from its PDF, and make a lesson plan from the units */
+const hasSyl=()=>{const s=syl();return s.units.some(u=>u&&(u.t||u.x))||!!(s.objectives||s.labs||s.outcomes||s.books)};
+async function pdfLines(id){const doc=await loadPdf(id),out=[];
+  for(let n=1;n<=Math.min(doc.numPages,20);n++){const rows=[];for(const i of (await(await doc.getPage(n)).getTextContent()).items){if(!i.str.trim())continue;const x=i.transform[4],y=i.transform[5],r=rows.find(r=>Math.abs(r.y-y)<3);const p={x,w:i.width,s:i.str};r?r.p.push(p):rows.push({y,p:[p]})}
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>{let s='',end=null;r.p.sort((a,b)=>a.x-b.x).forEach(p=>{s+=(end!==null&&p.x-end>1?' ':'')+p.s;end=p.x+p.w});out.push(s.replace(/\s+/g,' ').trim())})}
+  return out}
+function numbered(lines){ // rows of a table whose number sits beside or half way down the text
+  const out=[];lines.forEach((l,i)=>{if(/^\d+$/.test(l))return;const m=l.match(/^\d+\s+(.*)/);if(m||!out.length||/^\d+$/.test(lines[i+1]||''))out.push(m?m[1]:l);else out[out.length-1]+=' '+l});return out}
+const nice=t=>t!==t.toUpperCase()?t:t.toLowerCase().replace(/[a-z]+/g,(w,i)=>i&&/^(and|of|to|in|the|for|on|with|a|an|by)$/.test(w)?w:w[0].toUpperCase()+w.slice(1));
+function parseSyllabus(L){
+  const at=(re,from=0)=>{const i=L.findIndex((l,k)=>k>=from&&re.test(l));return i<0?L.length:i},units=[],num=a=>a.map((x,i)=>`${i+1}. ${x}`).join('\n');
+  const head=/^UNIT\s*[-–:]?\s*(IV|V|I{1,3}|[1-5])\b[\s:.–-]*(.*?)\s*(\d{1,2})?$/i,stop=/^(contact hours|total contact|list of experiments|course outcomes|text book)/i;
+  let u=null;for(const l of L){const m=l.match(head);if(m){const k=['I','II','III','IV','V'].indexOf(m[1].toUpperCase());u=units[k<0?+m[1]-1:k]={t:nice(m[2]).slice(0,160),h:m[3]||'',x:''}}else if(stop.test(l))u=null;else if(u)u.x=(u.x+' '+l).trim().slice(0,5000)}
+  if(!units.some(x=>x?.x))return null;
+  const res={units:UNITS.map((_,i)=>units[i]||{t:'',h:'',x:''})},ex=at(/^list of experiments/i),co=at(/^course outcomes/i),tb=at(/^text ?book/i),ob=at(/^(course )?objectives/i);
+  if(ob<L.length){const o=[];L.slice(ob+1,at(/^UNIT/i,ob)).forEach(l=>/^(\d+\s+)?To\s/.test(l)||!o.length?o.push(l.replace(/^\d+\s+/,'')):o[o.length-1]+=' '+l);res.objectives=num([...new Set(o)])}
+  if(ex<L.length){const end=Math.min(at(/^contact hours/i,ex),co),all=L.slice(ex+1,end),mp=all.findIndex(l=>/^(\d+\s+)?mini project/i.test(l)),items=numbered(mp<0?all:all.slice(0,mp));
+    if(mp>=0)items.push('Mini project: '+all.slice(mp+1).filter(l=>!/^\d+$/.test(l)).map(l=>l.replace(/^\d+\s+(?=\d+\.\s)/,'')).join('\n   '));
+    const h=(L[end]||'').match(/(\d+)\s*$/);res.labs=(num(items)+(h&&end<co?`\n\nContact hours: practical ${h[1]}`:'')).slice(0,8000)}
+  if(co<L.length){const o=[];L.slice(co+1,tb).forEach(l=>{if(/able to\s*:?$/i.test(l))return;/^[a-z(]/.test(l)&&o.length?o[o.length-1]+=' '+l:o.push(l.replace(/^(CO)?\d+[.:]?\s+/i,''))});res.outcomes=o.map((x,i)=>`CO${i+1}. ${x}`).join('\n')}
+  if(tb<L.length){const rf=at(/^reference/i,tb),end=at(/^CO\s*[-–]\s*PO|^PO\/PSO/i,tb),b=num(numbered(L.slice(tb+1,Math.min(rf,end)))),r=rf<end?num(numbered(L.slice(rf+1,end))):'';res.books=`Text books\n${b}${r?`\n\nReference books\n${r}`:''}`.slice(0,5000)}
+  return res}
+async function readSyllabus(f){let got=null;const who=me;toast('Reading the syllabus PDF…');
+  try{got=parseSyllabus(await pdfLines(f.asset))}catch(e){}
+  if(me!==who||held('syllabus')?.file?.asset!==f.asset)return;
+  if(!got){toast('The units could not be read from this PDF. It may be a scan. Use Edit syllabus to type them.');return}
+  setGen('syllabus',{...syl(),...got},`${got.units.filter(u=>u.x).length} units read from the PDF. Please check them.`,true)}
+function share(total,weights,step=1){ // hours for each topic: one step each, then more to the longer topics
+  const h=weights.map(()=>step);let left=total-step*h.length;while(left>=step){let b=0;weights.forEach((w,i)=>{if(w/h[i]>weights[b]/h[b])b=i});h[b]+=step;left-=step}if(left>0)h[h.length-1]+=left;return h}
+function makePlan(s){const rows=[];
+  s.units.forEach((u,i)=>{if(!u?.x)return;
+    let t=u.x.replace(/\s+/g,' ').split(/\s*[–—]+\s*|\s+-+\s*|-+\s+|(?<=[a-z)])(?<!\b(?:Multi|Two|One|Non|Anti|Pre|Self|Real|Cross|Semi|End|Zero|Role))-(?=[A-Z])|;\s*|\.\s+(?=[A-Z])/).map(x=>x.trim().replace(/[.,;]+$/,'')).filter(x=>/[a-z0-9]/i.test(x));
+    if(!t.length)return;const H=Math.round(+u.h)||t.length;
+    if(t.length>H){const g=Array.from({length:H},()=>[]);t.forEach((x,k)=>g[Math.floor(k*H/t.length)].push(x));t=g.map(x=>x.join('; '))}
+    const h=share(H,t.map(x=>x.split(' ').length+4));t.forEach((x,k)=>rows.push({d:'',u:UNITS[i],t:x.slice(0,300),h:String(h[k]),m:'Lecture'}))});
+  const labs=(s.labs||'').split('\n').filter(l=>/^\d+\.\s/.test(l)).map(l=>l.replace(/^\d+\.\s+/,'').replace(/\.$/,'')),P=+((s.labs||'').match(/practical\s*:?\s*(\d+)/i)||[])[1]||labs.length*2;
+  if(labs.length){const h=P>=labs.length*2?share(P,labs.map(x=>/^mini project/i.test(x)?3:1),2):labs.map(()=>r1(P/labs.length));labs.forEach((x,k)=>rows.push({d:'',u:'Lab',t:`Experiment ${k+1}: ${x}`.slice(0,300),h:String(h[k]),m:'Practical'}))}
+  return rows}
+$(document).on('click','[data-look]',function(){const{look,name}=this.dataset;$('#lookt').text(name);bootstrap.Modal.getOrCreateInstance('#look').show();showFile($('#lookb')[0],look,name)});
+$('#look').on('hidden.bs.modal',()=>{const b=$('#lookb')[0];b.dataset.id='';b.replaceChildren()});
+
+const linksOf=t=>String(t||'').split(/\s+/).filter(Boolean).map(u=>/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u);
+const linkHtml=t=>linksOf(t).filter(u=>/^https:\/\//i.test(u)).map(u=>`<div class="py-1" style="overflow-wrap:anywhere"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`).join('');
+function general(){
+  const boss=manages(),tabs=GEN.filter(g=>seesAll()||shown(g[0]));if(!tabs.some(g=>g[0]===sub))sub=tabs[0][0];
+  const name=GEN.find(g=>g[0]===sub)[1];
+  $('#view').html(`<h1>${name}</h1><p>Common to all five classes. ${(S.config.edit||{})[sub]!==false?'Every faculty member can add to it and change it.':boss?'Only the coordinator and the admin can change this page.':'Only the course coordinator can change this page.'}</p>
+  <div class="acts sub">${tabs.map(([k,l])=>`<button class="btn btn-line" data-sub="${k}" aria-pressed="${k===sub}">${l}${boss&&!shown(k)?' (off)':''}</button>`).join('')}</div>
+  ${boss?`<div class="form-check form-switch ps-0 mb-3"><input class="form-check-input ms-0" type="checkbox" role="switch" id="show" ${shown(sub)?'checked':''}><label for="show">Show ${name.toLowerCase()} to faculty</label></div><div class="form-check form-switch ps-0 mb-3"><input class="form-check-input ms-0" type="checkbox" role="switch" id="allow" ${(S.config.edit||{})[sub]!==false?'checked':''}><label for="allow">Let faculty add and change ${name.toLowerCase()}</label></div>`:''}${rep()}${sub==='notes'?'':byLine(S.general[sub])}
+  ${{syllabus:sylHtml,plan:planHtml,notes:notesHtml,material:matHtml}[sub](can(sub))}`);
+  const b=$('#sylpdf')[0];if(b)showFile(b,b.dataset.asset,b.dataset.name);
+}
+function sylHtml(boss){
+  const s=syl();
+  if(boss&&sylEd)return `<form id="sf" style="max-width:820px">${UNITS.map((u,i)=>{const x=s.units[i]||{};return `<fieldset class="unit"><legend class="h3">${u}</legend><div class="row g-3"><div class="col-sm-9"><label class="form-label" for="ut${i}">Unit title</label><input class="form-control" id="ut${i}" maxlength="160" value="${esc(x.t)}"></div><div class="col-sm-3"><label class="form-label" for="uh${i}">Hours</label><input class="form-control" type="number" min="0" max="99" id="uh${i}" value="${esc(x.h)}"></div><div class="col-12"><label class="form-label" for="ux${i}">Topics</label><textarea class="form-control" rows="4" maxlength="5000" id="ux${i}">${esc(x.x)}</textarea></div></div></fieldset>`}).join('')}
+  <label class="form-label mt-3" for="uj">Course objectives</label><textarea class="form-control mb-3" rows="5" maxlength="5000" id="uj">${esc(s.objectives)}</textarea><label class="form-label" for="ul">List of experiments</label><textarea class="form-control mb-3" rows="8" maxlength="8000" id="ul">${esc(s.labs)}</textarea><label class="form-label" for="uo">Course outcomes</label><textarea class="form-control mb-3" rows="5" maxlength="5000" id="uo">${esc(s.outcomes)}</textarea><label class="form-label" for="ub">Text books and references</label><textarea class="form-control mb-3" rows="5" maxlength="5000" id="ub">${esc(s.books)}</textarea><div class="acts"><button class="btn btn-gold">Save syllabus</button><button type="button" class="btn btn-line" data-act="sylView">Cancel</button></div></form>`;
+  const u=s.units.map((x,i)=>x&&(x.t||x.x)?`<section class="unit"><h2>${UNITS[i]}${x.t?': '+esc(x.t):''}</h2>${x.h?`<div class="small-note">${esc(x.h)} hours</div>`:''}<p>${esc(x.x)}</p></section>`:'').join('');
+  const part=a=>a.map(([h,t])=>t?`<section class="unit"><h2>${h}</h2><p>${esc(t)}</p></section>`:'').join(''),goals=part([['Course objectives',s.objectives]]),more=part([['List of experiments',s.labs],['Course outcomes',s.outcomes],['Text books and references',s.books]]);
+  return (boss?'<div class="acts mb-3"><button class="btn btn-gold" data-act="sylEdit">Edit syllabus</button>'+(isPdf(s.file?.name)?'<button class="btn btn-line" data-act="sylRead">Read units from the PDF</button>':'')+'</div>':'')+attached('syllabus',s.file,boss)+(boss&&!FILES&&!s.file?'<p class="small-note">The syllabus PDF can be uploaded by the owner of the register or an Editor.</p>':'')+(s.file&&canView(s.file.name)?`<div class="pdf" id="sylpdf" tabindex="0" role="region" aria-label="Syllabus file" data-asset="${esc(s.file.asset)}" data-name="${esc(s.file.name)}"></div>`:'')+(goals+u+more||(s.file?'':'<p>The syllabus has not been added yet.</p>'));
+}
+function planHtml(boss){
+  const p=plan(),n=p.rows.length,hrs=p.rows.reduce((a,r)=>a+(+r.h||0),0);
+  return `${boss?`<p>Create the plan from the syllabus, or upload an Excel file with a Topic column. Date, Unit, Hours and Method columns are also read. Both replace the plan.</p>`:''}
+  <div class="acts mb-3">${boss?'<button class="btn btn-gold" data-act="planMake">Create from syllabus</button><button class="btn btn-navy" data-up="plan">Upload lesson plan</button>':''}${boss||n?`<button class="btn btn-line" data-act="planOut">${n?'Download lesson plan (.xlsx)':'Download blank format'}</button>`:''}</div>${attached('plan',p.file,boss)}
+  ${boss?`<form id="pf" class="row g-3 align-items-end mb-4"><div class="col-sm-2"><label class="form-label" for="pd">Date</label><input class="form-control" type="date" id="pd"></div><div class="col-sm-2"><label class="form-label" for="pu">Unit</label><select class="form-select" id="pu">${unitOpts('None')}</select></div><div class="col-sm-4"><label class="form-label" for="pt">Topic</label><input class="form-control" id="pt" required maxlength="300"></div><div class="col-sm-1"><label class="form-label" for="ph">Hours</label><input class="form-control" type="number" min="0" max="20" id="ph" value="1"></div><div class="col-sm-2"><label class="form-label" for="pm">Method</label><input class="form-control" id="pm" maxlength="80"></div><div class="col-sm-1"><button class="btn btn-navy w-100">Add</button></div></form>`:''}
+  ${n?`<p>${n} session${n===1?'':'s'}${hrs?`, ${r1(hrs)} hours`:''}</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>S.No</th><th>Date</th><th>Unit</th><th>Topic</th><th class="num">Hours</th><th>Method</th>${boss||shown('notes')?'<th>Notes</th>':''}${boss?'<th>Action</th>':''}</tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td>${i+1}</td><td class="text-nowrap">${esc(r.d)}</td><td class="text-nowrap">${esc(r.u)}</td><td>${esc(r.t)}</td><td class="num">${esc(r.h)}</td><td>${esc(r.m)}</td>${boss||shown('notes')?`<td>${noteBtn(r,i,can('notes'))}</td>`:''}${boss?`<td><button class="btn btn-line" data-delrow="${i}" data-key="${esc(JSON.stringify(r))}" aria-label="Remove session ${i+1}">Remove</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:p.file?'':'<p>No sessions have been added yet.</p>'}`;
+}
+// a note belongs to a lesson plan session when unit and topic are the same
+const same=(a,b)=>norm(a.t)===norm(b.t)&&(a.u||'')===(b.u||'');
+const noteFor=r=>Object.keys(S.notes).find(id=>same(S.notes[id],r));
+const noteBtn=(r,i,boss)=>{const id=noteFor(r);return id?`<button class="btn btn-line" data-note="${esc(id)}" aria-label="Read notes for ${esc(r.t)}">Read</button>`:boss?`<button class="btn btn-navy" data-write="${i}" aria-label="Write notes for ${esc(r.t)}">Write</button>`:'–'};
+function noteList(){const rows=plan().rows,at=n=>{const i=rows.findIndex(r=>same(r,n));return i<0?1e6:i};
+  return Object.entries(S.notes).map(([id,n])=>({id,...n})).sort((a,b)=>at(a)-at(b)||String(a.at).localeCompare(String(b.at)))}
+const NOTE=[['o','Learning objectives',3,2000],['x','Lesson notes',14,20000],['a','Teaching aids and activity',2,1000],['l','Web links',3,3000],['r','References',2,2000]];
+function notesHtml(boss){
+  if(boss&&noteEd){const n={...S.notes[noteEd.id],...(noteEd.id?{}:noteEd)},rows=plan().rows;
+    return `<form id="nf" style="max-width:820px"><h2>${noteEd.id?'Edit notes':'Write notes'}</h2>${!noteEd.id&&rows.length?`<label class="form-label" for="ns">Lesson plan session</label><select class="form-select mb-3" id="ns"><option value="">Choose a session to fill in the topic</option>${rows.map((r,i)=>`<option value="${i}">${esc(`${i+1}. ${r.u?r.u+': ':''}${r.t}`)}${noteFor(r)?' (has notes)':''}</option>`).join('')}</select>`:''}
+    <div class="row g-3 mb-3"><div class="col-sm-9"><label class="form-label" for="nt">Topic</label><input class="form-control" id="nt" required maxlength="300" value="${esc(n.t)}"></div><div class="col-sm-3"><label class="form-label" for="nu">Unit</label><select class="form-select" id="nu"><option value="">None</option>${[...new Set([...UNITS,...(n.u?[n.u]:[])])].map(u=>`<option ${u===n.u?'selected':''}>${esc(u)}</option>`).join('')}</select></div></div>
+    ${NOTE.map(([k,l,h,max])=>`<label class="form-label" for="n${k}">${l}${k==='l'?' (one on each line, such as Google Drive or YouTube)':''}</label><textarea class="form-control mb-3" id="n${k}" rows="${h}" maxlength="${max}">${esc(n[k])}</textarea>`).join('')}
+    <div class="acts"><button class="btn btn-gold">Save notes</button><button type="button" class="btn btn-line" data-act="noteCancel">Cancel</button></div></form>`}
+  const all=noteList(),groups=[...new Set([...UNITS,...all.map(n=>n.u||'')])].map(u=>[u,all.filter(n=>(n.u||'')===u)]).filter(g=>g[1].length),rows=plan().rows,got=rows.filter(noteFor).length;
+  return `${boss||all.length?`<div class="acts mb-3">${boss?'<button class="btn btn-gold" data-write="">Write notes or add a link</button>':''}${all.length?'<button class="btn btn-line" data-act="notesOut">Download all notes (.xlsx)</button>':''}</div>`:''}
+  ${rows.length?`<p>${got} of ${rows.length} lesson plan sessions have notes.</p>`:''}
+  ${all.length?`<label class="form-label" for="nq">Find in notes</label><input class="form-control mb-4" id="nq" style="max-width:420px" placeholder="Topic or any word"><p id="nnone" hidden>No notes match.</p>`:'<p>No notes have been added yet.</p>'}
+  ${groups.map(([u,a])=>`<section class="ng"><h2>${esc(u)||'Other topics'}</h2>${a.map(n=>`<details class="note" id="note-${esc(n.id)}" data-id="${esc(n.id)}" ${noteOpen.has(n.id)?'open':''}><summary>${esc(n.t)}</summary>${byLine(n)}${NOTE.map(([k,l])=>n[k]?`<h3>${l}</h3>${k==='l'?linkHtml(n[k]):`<p class="pre">${esc(n[k])}</p>`}`:'').join('')}${attached('note:'+n.id,n.file,boss)}${boss?`<div class="acts pb-3"><button class="btn btn-navy" data-editnote="${esc(n.id)}">Edit</button><button class="btn btn-line" data-delnote="${esc(n.id)}">Remove notes</button></div>`:''}</details>`).join('')}</section>`).join('')}`;
+}
+function matHtml(boss){
+  const it=mats().items;
+  const groups=['',...UNITS].map(u=>[u,it.filter(x=>(x.u||'')===u)]).filter(g=>g[1].length);
+  return `${boss?`<form id="mf" class="mb-4" style="max-width:820px"><div class="row g-3"><div class="col-sm-8"><label class="form-label" for="mt">Title</label><input class="form-control" id="mt" maxlength="160"></div><div class="col-sm-4"><label class="form-label" for="mu">Unit</label><select class="form-select" id="mu">${unitOpts('All units')}</select></div><div class="col-12"><label class="form-label" for="ml">Web link</label><input class="form-control" id="ml" type="url" maxlength="1000" placeholder="https://"></div></div><div class="acts mt-3"><button class="btn btn-navy">Add link</button>${FILES?'<button type="button" class="btn btn-gold" data-send="material">Upload a file instead</button>':''}</div>
+  <p class="small-note mt-2">${FILES?'Files can be PDF, image, video or text, up to 32 MB. For PowerPoint or Word, save as PDF or add a Google Drive link.':'Files can be uploaded by the owner of the register or an Editor. You can add links here.'}</p></form>`:''}
+  ${groups.map(([u,a])=>`<section class="unit"><h2>${u||'All units'}</h2>${a.map(x=>`<div class="acts align-items-center py-1"><span style="flex:1 1 240px;overflow-wrap:anywhere">${esc(x.t)}${x.by?`<br><span class="small-note">Added by ${esc(nm(x.by))}</span>`:''}</span>${x.asset?fileLink(x):/^https:\/\//i.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Open link</a>`:''}${boss?`<button class="btn btn-line" data-delmat="${esc(x.id)}" aria-label="Remove ${esc(x.t)}">Remove</button>`:''}</div>`).join('')}</section>`).join('')||'<p>No subject content has been added yet.</p>'}`;
+}
+const where=k=>k.startsWith('note:')?['notes',k.slice(5)]:['general',k],held=k=>{const[a,b]=where(k);return S[a][b]}; // k is a General page, or note:<id>
+function setGen(k,v,msg,undo){const old=copy(held(k)||null),who=me;if(v)v={...v,by:me,on:new Date().toISOString()};const now=JSON.stringify(sortK(v)),p=put(...where(k),v);draw();
+  saved(p,msg,undo?()=>{if(me!==who)return;if(JSON.stringify(sortK(held(k)))!==now){toast('Not undone: someone else has changed this page since.');return}put(...where(k),old);draw()}:null);return p}
+// value of a field to save: what this person changed, else the newest saved value, so two people editing do not undo each other
+const mine=(id,newest)=>{const e=document.getElementById(id),was=e.tagName==='SELECT'?[...e.options].find(o=>o.defaultSelected)?.value||'':e.defaultValue;return (e.value===was&&newest!==undefined?String(newest??''):e.value).trim()};
+$(document).on('click','.note summary',function(){const d=this.parentNode;noteOpen[d.open?'delete':'add'](d.dataset.id)}); // runs before the browser toggles it
+$(document).on('input','#nq',function(){const q=this.value.trim().toLowerCase();$('.note').each(function(){this.hidden=!!q&&!this.textContent.toLowerCase().includes(q)});$('.ng').each(function(){this.hidden=!$(this).find('.note:not([hidden])').length});$('#nnone').prop('hidden',!!$('.note:not([hidden])').length)});
+function showNote(id){sub='notes';noteEd=null;report='';noteOpen.add(id);draw();const d=document.getElementById('note-'+id);d?.querySelector('summary').focus();d?.scrollIntoView({block:'center'})}
+$(document).on('click','[data-note]',function(){showNote(this.dataset.note)});
+$(document).on('click','[data-write]',function(){const r=plan().rows[this.dataset.write===''?-1:+this.dataset.write];noteEd={t:r?.t||'',u:r?.u||''};sub='notes';report='';draw();scrollTo(0,0);$(r?'#no':'#nt').trigger('focus')});
+$(document).on('click','[data-editnote]',function(){noteEd={id:this.dataset.editnote};draw();scrollTo(0,0);$('#nt').trigger('focus')});
+$(document).on('change','#ns',function(){const r=plan().rows[+this.value];if(this.value===''||!r)return;$('#nt').val(r.t);if(r.u&&![...$('#nu')[0].options].some(o=>o.value===r.u))$('#nu').append(new Option(r.u,r.u));$('#nu').val(r.u||'')});
+$(document).on('submit','#nf',async e=>{e.preventDefault();const cur=S.notes[noteEd.id],who=me,g=i=>mine('n'+i,cur?cur[i]??'':undefined),n={t:g('t'),u:g('u'),o:g('o'),x:g('x'),a:g('a'),l:linksOf(g('l')).join('\n'),r:g('r')};if(!n.t)return;
+  const wrong=linksOf(n.l).find(u=>!/^https:\/\/[^\s/]+\.[^\s/]+/i.test(u));if(wrong){toast(`This is not a full https web link: ${wrong.slice(0,80)}`);$('#nl').trigger('focus');return}
+  const twin=Object.keys(S.notes).find(i=>i!==noteEd.id&&same(S.notes[i],n));if(twin){toast('Notes for this topic already exist. Edit those notes instead.');return}
+  if(!n.o&&!n.x&&!n.a&&!n.r&&!n.l&&!S.notes[noteEd.id]?.file){toast('Write something or add a link before saving.');return}
+  document.activeElement?.blur();const id=noteEd.id||newId(),was=noteEd,p=put('notes',id,{at:new Date().toISOString(),...S.notes[id],...n,by:me,on:new Date().toISOString()});
+  if(await p){if(me===who&&tab==='general'&&noteEd===was)showNote(id);toast('Notes saved.')}});
+$(document).on('click','[data-delnote]',function(){const id=this.dataset.delnote,n=S.notes[id];if(!n)return;ask('Remove these notes?',`The notes for "${n.t}" will be deleted for everyone.`,'Remove notes',async()=>{if(await setGen('note:'+id,null,'Notes removed.'))dropFile(n.file?.asset)})});
+$(document).on('click','[data-sub]',function(){sub=this.dataset.sub;report='';noteEd=null;sylEd=false;draw();$('.sub [aria-pressed=true]').trigger('focus')});
+$(document).on('change','#show',function(){const k=sub,on=this.checked,l=GEN.find(g=>g[0]===k)[1],p=put('config','course',{...S.config,general:{...S.config.general,[k]:on}});$(`[data-sub=${k}]`).text(l+(on?'':' (off)'));saved(p,`${l} is ${on?'shown to':'hidden from'} faculty.`)});
+$(document).on('change','#allow',function(){const k=sub,on=this.checked,l=GEN.find(g=>g[0]===k)[1],p=put('config','course',{...S.config,edit:{...S.config.edit,[k]:on}});draw();$('#allow').trigger('focus');saved(p,`${l}: ${on?'faculty can add and change it':'only the coordinator and the admin can change it'}.`)});
+$(document).on('submit','#sf',e=>{e.preventDefault();document.activeElement?.blur();const s=syl(),u=i=>s.units[i]||{};
+  const v={...s,units:UNITS.map((_,i)=>({t:mine('ut'+i,u(i).t),h:mine('uh'+i,u(i).h),x:mine('ux'+i,u(i).x)})),objectives:mine('uj',s.objectives),labs:mine('ul',s.labs),outcomes:mine('uo',s.outcomes),books:mine('ub',s.books)};sylEd=false;setGen('syllabus',v,'Syllabus saved.',true);scrollTo(0,0)});
+$(document).on('submit','#pf',e=>{e.preventDefault();const g=i=>$('#'+i).val().trim();if(!g('pt'))return;document.activeElement?.blur();const u=g('pu');
+  setGen('plan',{...plan(),rows:[...plan().rows,{d:g('pd').split('-').reverse().join('-'),u,t:g('pt'),h:g('ph'),m:g('pm')}]},'Session added.',true);$('#pu').val(u);$('#pt').trigger('focus')});
+$(document).on('click','[data-delrow]',function(){const key=this.dataset.key,i=plan().rows.findIndex(r=>JSON.stringify(r)===key);if(i<0){draw();toast('That session was changed by someone else. Check the list and try again.');return}setGen('plan',{...plan(),rows:plan().rows.filter((_,k)=>k!==i)},'Session removed.',true)});
+const newId=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+$(document).on('submit','#mf',e=>{e.preventDefault();const url=$('#ml').val().trim(),t=$('#mt').val().trim();
+  if(!/^https:\/\/\S+$/i.test(url)){toast('Enter a full web link that starts with https://');return}if(!t){toast('Enter a title for this link.');return}
+  document.activeElement?.blur();setGen('material',{items:[...mats().items,{id:newId(),t,u:$('#mu').val(),url,by:me}]},'Link added.',true)});
+const dropFile=id=>{docs.delete(id);if(id&&FILES)FILES.delete(id).catch(()=>{})};
+$(document).on('click','[data-delmat]',function(){const x=mats().items.find(i=>i.id===this.dataset.delmat);if(!x)return;ask('Remove this material?',`"${x.t}" will be removed for everyone.${x.asset&&FILES?' The uploaded file is deleted for good.':''}`,'Remove',async()=>{if(await setGen('material',{items:mats().items.filter(i=>i.id!==x.id)},'Material removed.'))dropFile(x.asset)})});
+$(document).on('click','[data-unfile]',function(){const k=this.dataset.unfile,f=held(k)?.file;if(!f)return;ask('Remove this file?',`"${f.name}" is deleted for good.`,'Remove',async()=>{const v=copy(held(k));delete v.file;if(await setGen(k,v,'File removed.'))dropFile(f.asset)})});
+const TYPES={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',mp4:'video/mp4',webm:'video/webm',txt:'text/plain',md:'text/markdown',csv:'text/csv'};
+$(document).on('click','[data-send]',function(){if(sending){toast('Wait for the current upload to finish.');return}upTo=this.dataset.send;$('#mfile').attr('accept',upTo==='syllabus'?'.pdf':Object.keys(TYPES).map(t=>'.'+t).join()).val('').trigger('click')});
+$('#mfile').on('change',async function(){
+  const f=this.files[0],k=upTo;if(!f||!FILES||sending)return;const type=TYPES[f.name.split('.').pop().toLowerCase()],t=($('#mt').val()||'').trim()||f.name,u=$('#mu').val()||'';
+  if(k==='syllabus'&&type!==TYPES.pdf){toast('The syllabus must be a PDF file. In Word, use Save as PDF first.');return}
+  if(!type){toast('This file type cannot be uploaded. Save it as PDF, or add a Google Drive link in Subject content.');return}
+  if(f.size>32*1024*1024){toast('This file is larger than 32 MB. Compress it, or add a link in Subject content.');return}
+  sending=true;toast(`Uploading ${f.name}…`);clearTimeout(tt);let a;
+  try{a=await FILES.upload(f,{type})}catch(e){toast('The file was not uploaded. '+(e?.message||'Try again.'));return}finally{sending=false}
+  const file={asset:a.id,name:f.name},was=k==='material'?null:held(k)?.file;
+  if(k.startsWith('note:')&&!held(k)){dropFile(a.id);toast('These notes were removed, so the file was not kept.');return}
+  $('#mt').val('');
+  const ok=await setGen(k,k==='material'?{items:[...mats().items,{id:newId(),t,u,...file,by:me}]}:{...held(k),file},`${f.name} uploaded.`);
+  if(ok&&was)dropFile(was.asset);else if(!ok)dropFile(a.id);
+  if(ok&&k==='syllabus'&&!hasSyl())readSyllabus(file);
+});
+$(document).on('click','[data-get]',async function(){const{get,name}=this.dataset;
+  try{const data=await getFile(get);if(mode==='local'){saveLocal(name,data);return}const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data})}catch(e){if(e?.code!=='declined')toast('The file could not be downloaded.'+(mode==='shared'?' Use Open instead.':''))}});
+function inPlan(wb){
+  const is={t:/topic/,d:/date/,u:/^unit/,h:/hour|period|^hrs/,m:/method|mode|aid|reference/};let at=null,body;
+  for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:true});
+    for(let r=0;r<Math.min(20,rows.length)&&!at;r++){const c={};for(const k in is)c[k]=rows[r].findIndex((v,i)=>is[k].test(norm(v))&&!Object.values(c).includes(i));if(c.t>=0&&Object.values(c).filter(i=>i>=0).length>1){at=c;body=rows.slice(r+1)}}
+    if(at)break}
+  if(!at){report='No lesson plan found. The heading row needs Topic and at least one of Date, Unit, Hours or Method.';draw();return}
+  const get=(r,k)=>at[k]<0?'':String(r[at[k]]??'').trim(),two=n=>String(n).padStart(2,'0');let unit='';
+  const day=v=>{if(typeof v!=='number')return String(v??'').trim();const d=XLSX.SSF.parse_date_code(v);return d&&v>20000?`${two(d.d)}-${two(d.m)}-${d.y}`:String(v)};
+  const uname=v=>{const k=v.replace(/^unit\W*/i,'').trim().toUpperCase(),i=['I','II','III','IV','V'].indexOf(k);return i>=0?UNITS[i]:/^[1-5]$/.test(k)?'Unit '+k:v.slice(0,60)};
+  const all=body.map(r=>{if(get(r,'u'))unit=uname(get(r,'u'));return{d:at.d<0?'':day(r[at.d]).slice(0,40),u:unit,t:get(r,'t').slice(0,300),h:get(r,'h').slice(0,10),m:get(r,'m').slice(0,80)}}).filter(r=>r.t);
+  if(!all.length){report='The heading row was found but there are no topics under it.';draw();return}
+  if(all.length>300)report=`Only the first 300 of ${all.length} rows were used.`;
+  setGen('plan',{...plan(),rows:all.slice(0,300)},`${Math.min(300,all.length)} sessions uploaded.`,true);
+}
+
+/* ---------- Excel in ---------- */
+let upKind=null;
+$(document).on('click','[data-up]',function(){upKind=this.dataset.up;$('#file').val('').trigger('click')});
+const rk=v=>String(v??'').replace(/\s+/g,'').toUpperCase(); // register numbers match despite spaces or letter case
+const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const isReg=v=>/^(reg|roll|univregn|universityreg)/.test(norm(v)),isName=v=>/^(students?(names?)?|candidates?names?|nameofthe(student|candidate)s?|names?)$/.test(norm(v));
+const testAt=v=>{const k=norm(v).replace(/^catii(?!i)/,'cat2').replace(/^cati(?!i)/,'cat1').replace(/^quiz(iii|ii|iv|i|v)(?![iv])/,(_,n)=>'quiz'+(['i','ii','iii','iv','v'].indexOf(n)+1));return TESTS.findIndex(t=>k.startsWith(t.toLowerCase()))};
+function head(rows,ok){for(let r=0;r<Math.min(20,rows.length);r++)if(rows[r].some(isReg)&&ok(rows[r]))return r;return -1}
+function rowsOf(wb,ok){for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:true}),h=head(rows,ok);if(h>=0)return{h:rows[h],body:rows.slice(h+1)}}return null}
+const list=(a,l)=>a.length?`\n${l}: ${a.slice(0,8).join(', ')}${a.length>8?` and ${a.length-8} more`:''}`:'';
+function setClass(c,msg){const old=copy(cls(me)),who=me,p=put('classes',me,c);draw();saved(p,msg,()=>{if(me===who){put('classes',who,old);report='';draw()}})}
+$('#file').on('change',async function(){
+  const f=this.files[0];if(!f)return;report='';let wb;
+  try{wb=XLSX.read(await f.arrayBuffer(),{type:'array',raw:upKind==='plan'})}catch(e){report='This file could not be read. Save it as .xls or .xlsx and try again.';draw();return}
+  if(upKind==='students')inStudents(wb);else if(upKind==='restore')inRestore(wb);else if(upKind==='plan')inPlan(wb);else inMarks(wb,upKind);
+});
+function inStudents(wb){
+  const t=rowsOf(wb,r=>r.some(isName));
+  if(!t){report='No student list found. The file needs a heading row with Register No and Student Name.';draw();return}
+  const a=t.h.findIndex(isReg),b=t.h.findIndex(isName),old=new Map(cls(me).students.map(s=>[rk(s.r),s])),seen=new Set(),out=[],dup=[],bad=[];
+  t.body.forEach(r=>{const reg=String(r[a]).trim(),n=String(r[b]).trim();if(!reg&&!n)return;if(!reg||!n){bad.push(reg||n);return}const k=rk(reg);if(seen.has(k)){dup.push(reg);return}seen.add(k);out.push({r:reg,n,m:old.get(k)?.m||Array(7).fill(null)})});
+  if(!out.length){report='The heading row was found but there are no students under it.';draw();return}
+  const gone=[...old].filter(([k])=>!seen.has(k)).map(([,s])=>s.r);
+  const also=STAFF.filter(i=>i!==me).flatMap(i=>cls(i).students.filter(s=>seen.has(rk(s.r))).map(s=>`${s.r} (${nm(i)})`));
+  report=(list(dup,'Repeated register numbers skipped')+list(bad,'Rows missing a register number or name')+list(gone,'Removed because they are not in the new list')+list(also,'Also in another faculty list, please check')).trim();
+  setClass({...cls(me),students:out},`${out.length} students uploaded.`);
+}
+function inMarks(wb,kind){
+  const one=kind==='all'?-1:+kind,isM=v=>/^(marks?|score)/.test(norm(v));
+  const t=rowsOf(wb,r=>r.some(v=>one<0?testAt(v)>=0:testAt(v)===one))||(one>=0?rowsOf(wb,r=>r.some(isM)&&!r.some(v=>testAt(v)>=0)):null);
+  if(!t){report=`No marks found. The heading row needs Register No and ${one<0?'at least one of '+TESTS.join(', '):TESTS[one]+' or Marks'}.`;draw();return}
+  const a=t.h.findIndex(isReg),cols=[];
+  if(one>=0){let k=t.h.findIndex(v=>testAt(v)===one);if(k<0)k=t.h.findIndex(isM);cols.push([one,k])}else TESTS.forEach((_,i)=>{const k=t.h.findIndex(v=>testAt(v)===i);if(k>=0)cols.push([i,k])});
+  const c=copy(cls(me)),by=new Map(c.students.map(s=>[rk(s.r),s])),unk=[],bad=[],seen=new Set(),dup=[];let n=0;
+  t.body.forEach(r=>{const reg=String(r[a]).trim();if(!reg)return;const s=by.get(rk(reg));if(!s){unk.push(reg);return}if(seen.has(s)){dup.push(reg);return}seen.add(s);
+    cols.forEach(([i,k])=>{const v=parseMark(r[k],i);if(v===undefined)bad.push(`${reg} ${TESTS[i]} = ${r[k]}`);else if(v!==null){s.m[i]=v;n++}})});
+  report=(list(unk,'Not in your student list, skipped')+list(dup,'Repeated register numbers, only the first row was used')+list(bad,`Marks outside the allowed range, skipped (CAT 0 to ${S.config.catMax}, quiz 0 to ${S.config.quizMax})`)).trim();
+  if(!n){report=('No marks were added.\n'+report).trim();draw();return}
+  setClass(c,`${n} marks uploaded for ${cols.map(x=>TESTS[x[0]]).join(', ')}.`);
+}
+function inRestore(wb){
+  const sh=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):null,m=sh('Marks'),f=sh('Faculty'),st=sh('Settings');
+  if(!m||!f||!st||!st[0]){report='This is not a database file from this app.';draw();return}
+  const cfg={...S.config},z=st[0];['catMax','quizMax','catW','quizW'].forEach(k=>{if(+z[k]>0)cfg[k]=+z[k]});
+  if(!(cfg.catW<100)){report='The CAT share in the Settings sheet must be below 100. Nothing was restored.';draw();return}
+  cfg.quizW=100-cfg.catW;const lost=[];
+  const next={};f.forEach(r=>{const i=STAFF.indexOf(r.id);if(i<0)return;if(r.Faculty){cfg.names=[...cfg.names];cfg.names[i]=String(r.Faculty)}next[r.id]={section:String(r.Section??''),students:[]}});
+  const okV=(v,i,reg)=>{const n=parseMark(v,i,cfg);if(n===undefined)lost.push(`${reg} ${TESTS[i]} = ${v}`);return n??null};
+  m.forEach(r=>{if(next[r.id]&&r['Register No']!=='')next[r.id].students.push({r:String(r['Register No']),n:String(r['Student Name']),m:TESTS.map((t,i)=>okV(r[t],i,r['Register No']))})});
+  ask('Replace all class data?',`The file holds ${m.length} students. It replaces every student list and mark now in the register. Logins stay as they are.`,'Replace data',()=>{const p=[put('config','course',cfg),...Object.keys(next).map(id=>put('classes',id,next[id]))];report=list(lost,'Marks outside the allowed range, left blank').trim();draw();saved(Promise.all(p).then(a=>a.every(Boolean)),'Database restored.')});
+}
+
+/* ---------- Excel out ---------- */
+async function save(name,sheets){
+  const wb=XLSX.utils.book_new();sheets.forEach(([n,rows])=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((h,i)=>({wch:Math.min(34,Math.max(9,...rows.map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,n)});
+  const blob=new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  if(window.claude&&claude.use){try{const d=await claude.use('downloads');if(!d){toast('Downloads are not available in this view.');return}await d.save({filename:name,data:blob})}catch(e){if(e.code!=='declined')toast('The file could not be saved. Try again.')}return}
+  saveLocal(name,blob);
+}
+function saveLocal(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const totals=m=>{const t=total(m);return t?[t.cat,t.quiz,t.all]:['','','']};
+const HT=['CAT share','Quiz share','Total'];
+const acts={
+  logout,uselocal(){mode='local';local();start()},
+  sylEdit(){sylEd=true;draw();$('#ut0').trigger('focus')},sylView(){sylEd=false;draw()},
+  noteCancel(){noteEd=null;draw()},
+  notesOut(){save('AD23631_notes_of_lesson.xlsx',[['Notes',[['Unit','Topic',...NOTE.map(n=>n[1])],...noteList().map(n=>[n.u||'',n.t,...NOTE.map(([k])=>n[k]||'')])]]])},
+  planOut(){save('AD23631_lesson_plan.xlsx',[['Lesson plan',[['S.No','Date','Unit','Topic','Hours','Method'],...plan().rows.map((r,i)=>[i+1,r.d,r.u,r.t,r.h===''?'':+r.h||r.h,r.m])]]])},
+  tplS(){save('Student_list_format.xlsx',[['Students',[['S.No','Register No','Student Name']]]])},
+  tplM(){save('Mark_sheet_format.xlsx',[['Marks',[['Register No','Student Name',...TESTS],...cls(me).students.map(s=>[s.r,s.n,...s.m.map(v=>v??'')])]]])},
+  mine(){save('AD23631_my_marks.xlsx',[['Marks',[['Register No','Student Name',...TESTS,...HT],...cls(me).students.map(s=>[s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)])]]])},
+  sample(){setClass({...cls(me),students:Array.from({length:10},(_,i)=>({r:'SAMPLE'+String(i+1).padStart(3,'0'),n:'Sample student '+(i+1),m:Array(7).fill(null)}))},'10 sample students added.')},
+  staffMarks(){
+    if(!seesAll())return;const on=STAFF.filter(i=>cls(i).students.length);if(!on.length){toast('No faculty member has uploaded a student list yet.');return}
+    const avg=a=>a.length?r1(a.reduce((x,y)=>x+y,0)/a.length):'',marks=s=>[...s.m.map(v=>v??''),...totals(s.m)],used=new Set(['summary','consolidated marks']);
+    const tab=i=>{const b=shortN(i).replace(/[:\\/?*[\]']/g,' ').trim().slice(0,26)||i;let n=b,k=2;while(used.has(n.toLowerCase()))n=b+' '+k++;used.add(n.toLowerCase());return n};
+    save('AD23631_consolidated_marks.xlsx',[
+      ['Summary',[['Faculty','Section','Students',...TESTS.flatMap((t,i)=>[t+' entered',`${t} average (out of ${maxOf(i)})`]),'Totals ready','Average total (100)'],...STAFF.map(i=>{const st=cls(i).students,all=st.map(s=>total(s.m)).filter(Boolean).map(t=>t.all);return[nm(i),cls(i).section||'',st.length,...TESTS.flatMap((_,k)=>[filled(cls(i),k),avg(st.map(s=>s.m[k]).filter(v=>typeof v==='number'))]),all.length,avg(all)]})]],
+      ['Consolidated marks',[['S.No','Faculty','Section','Register No','Student Name',...TESTS,...HT],...on.flatMap(i=>cls(i).students.map(s=>[nm(i),cls(i).section||'',s.r,s.n,...marks(s)])).map((r,k)=>[k+1,...r])]],
+      ...on.map(i=>[tab(i),[['S.No','Register No','Student Name',...TESTS,...HT],...cls(i).students.map((s,k)=>[k+1,s.r,s.n,...marks(s)])]])]);
+  },
+  sylRead(){const f=syl().file;if(!f)return;const go=()=>readSyllabus(f);hasSyl()?ask('Replace the typed syllabus?','The units, objectives, experiments, outcomes and books on this page are replaced with what the PDF says.','Read PDF',go):go()},
+  planMake(){const rows=makePlan(syl());if(!rows.length){toast('Add the syllabus first: upload its PDF or type the units.');return}
+    const h=rows.reduce((a,r)=>a+ +r.h,0),go=()=>setGen('plan',{...plan(),rows},`Lesson plan created: ${rows.length} sessions, ${h} hours.`,true);
+    plan().rows.length?ask('Replace the lesson plan?',`The ${plan().rows.length} sessions now in the plan are replaced with ${rows.length} made from the syllabus.`,'Replace plan',go):go()},
+  backup(){const c=S.config;save('AD23631_database.xlsx',[['Faculty',[['id','Faculty','Section','Students'],...STAFF.map(i=>[i,nm(i),cls(i).section,cls(i).students.length])]],['Marks',[['id','Faculty','Register No','Student Name',...TESTS,...HT],...STAFF.flatMap(i=>cls(i).students.map(s=>[i,nm(i),s.r,s.n,...s.m.map(v=>v??''),...totals(s.m)]))]],['Settings',[['catMax','quizMax','catW','quizW'],[c.catMax,c.quizMax,c.catW,c.quizW]]]])}
+};
+$(document).on('click','[data-act]',function(){acts[this.dataset.act]()});
+
+/* ---------- Messages ---------- */
+let tt;function hideToast(){$('#toast').prop('hidden',true);undoFn=null}
+function toast(m,undo){clearTimeout(tt);undoFn=undo||null;$('#toast span').text(m);$('#undo').toggle(!!undo);$('#toast').prop('hidden',false);tt=setTimeout(hideToast,undo?12000:6000)}
+async function saved(p,m,undo){if(await p)toast(m,undo)} // say "saved" only when it was
+$('#undo').on('click',()=>{const f=undoFn;hideToast();f&&f()});$('#shut').on('click',hideToast);
+const box=new bootstrap.Modal('#ask');let onYes=null;
+function ask(t,m,b,f){$('#askt').text(t);$('#askm').text(m);$('#yes').text(b);onYes=f;box.show()}
+$('#yes').on('click',()=>{const f=onYes;onYes=null;$('#ask').one('hidden.bs.modal',()=>f&&f());box.hide()});
+
+/* ---------- 3D ---------- */
+let live=null;
+function stop3d(){if(!live)return;cancelAnimationFrame(live.raf);live.ro.disconnect();live.scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});live.ren.dispose();live.ren.forceContextLoss();live.ren.domElement.remove();live=null}
+function stage(el,cam,build,tick){
+  stop3d();let ren;if(!window.THREE)return el.style.display='none';
+  try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){el.style.display='none';return}
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;el.append(ren.domElement);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(cam.fov,1,.1,100),root=new THREE.Group();scene.add(root);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8090b8,.75));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(4,8,6);scene.add(d);
+  const L=live={ren,scene,raf:0};build(root);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const paint=t=>{tick(root,t/1000,still);ren.render(scene,camera)};
+  L.ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h);camera.aspect=w/h;const k=Math.max(1,cam.fit/(w/h));camera.position.set(cam.p[0]*k,cam.p[1]*k,cam.p[2]*k);camera.lookAt(0,cam.y||0,0);camera.updateProjectionMatrix();paint(0)});L.ro.observe(el);
+  const loop=t=>{if(live!==L)return;paint(t);L.raf=requestAnimationFrame(loop)};
+  if(still){L.paint=()=>paint(0)}else L.raf=requestAnimationFrame(loop);
+  return L;
+}
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.45,metalness:.1,...o});
+function label(text,size,bg,fg){const c=document.createElement('canvas'),x=c.getContext('2d'),f='bold 56px Calibri,Carlito,"Segoe UI",sans-serif';x.font=f;c.width=Math.ceil(x.measureText(text).width)+56;c.height=92;x.font=f;if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(text,c.width/2,48);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));s.scale.set(size*c.width/c.height,size,1);return s}
+const shortN=id=>nm(id).replace(/^(Dr|Mrs|Mr|Ms)\b\.?\s*/i,'');
+function lockScene(){
+  const el=document.getElementById('lock');if(!el.offsetParent&&!el.clientWidth)return;const cards=[];let lock;
+  stage(el,{fov:36,p:[0,1.5,10.5],y:.1,fit:1.5},g=>{
+    lock=new THREE.Group();const s=new THREE.Shape(),w=1.25,h=1,r=.28;
+    s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h);
+    const body=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.7,bevelSize:.07,bevelThickness:.07,bevelSegments:4,curveSegments:12}),mat(0xe0a526,{metalness:.25}));body.position.set(0,-.55,-.35);
+    const steel=mat(0xdfe5f2,{metalness:.3}),arc=new THREE.Mesh(new THREE.TorusGeometry(.78,.17,18,40,Math.PI),steel);arc.position.y=1;
+    lock.add(body,arc);for(const x of[-.78,.78]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.7,18),steel);leg.position.set(x,.68,0);lock.add(leg)}
+    const dark=mat(0x0a1b42),hole=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.06,28),dark),slot=new THREE.Mesh(new THREE.BoxGeometry(.17,.55,.06),dark);hole.rotation.x=Math.PI/2;hole.position.set(0,-.38,.44);slot.position.set(0,-.72,.44);lock.add(hole,slot);g.add(lock);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.018,8,120),mat(0x7f95cf));ring.rotation.x=Math.PI/2;ring.position.y=-.35;g.add(ring);
+    STAFF.forEach((id,i)=>{const s=label(shortN(id),.44,S.accounts[id]?.verified?'#e0a526':'#ffffff','#0f2557');g.add(s);cards.push(s)});
+  },(g,t)=>{lock.rotation.y=Math.sin(t*.6)*.45-.2;cards.forEach((c,i)=>{const a=t*.22+i*Math.PI*2/5+.3;c.position.set(Math.cos(a)*3.1,-.35+Math.sin(t+i)*.06,Math.sin(a)*3.1)})});
+}
+let spin=-.22;
+function mapScene(){
+  const el=document.getElementById('map');
+  const L=stage(el,{fov:34,p:[0,6.6,10],y:-.2,fit:1.9},g=>{
+    const base=new THREE.Mesh(new THREE.BoxGeometry(8.3,.16,5.9),mat(0x1c3a7d));base.position.y=-.1;g.add(base);
+    STAFF.forEach((id,z)=>{const c=cls(id),n=c.students.length,Z=(z-2)*1.1;const s=label(shortN(id),.5,'','#ffffff');s.position.set(-5.35,.3,Z);g.add(s);
+      TESTS.forEach((_,x)=>{const p=n?filled(c,x)/n:0,h=.06+p*1.7,b=new THREE.Mesh(new THREE.BoxGeometry(.78,h,.78),mat(p===1?0x3aa981:p?0xe0a526:0x5f79ba));b.position.set((x-3)*1.12,h/2,Z);g.add(b)})});
+    TESTS.forEach((t,x)=>{const s=label(t,.48,'','#ffffff');s.position.set((x-3)*1.12,.15,3.3);g.add(s)});
+  },g=>{g.rotation.y=spin});
+  if(!L)return;let from=null;
+  el.onpointerdown=e=>{from=[e.clientX,spin];el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(from){spin=Math.max(-1.1,Math.min(1.1,from[1]+(e.clientX-from[0])*.006));L.paint&&L.paint()}};
+  el.onpointerup=el.onpointercancel=()=>from=null;
+}
+boot();
+}
+</script>
+</body>
+</html>
