@@ -1,0 +1,4 @@
+# student data and logins: never put these on GitHub
+AD23631_database*.xlsx*
+~$*.xlsx
+excel-backup/

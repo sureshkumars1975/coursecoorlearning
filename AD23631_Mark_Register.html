@@ -110,6 +110,7 @@ function local(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.
   if(d.config&&!d.config.v&&S.config.catMax===100&&!Object.values(S.classes).some(c=>c.students.some(s=>s.m.slice(0,2).some(m=>m>75))))S.config.catMax=75}catch(e){}}
 function put(kind,id,val){                          // val null = delete
   if(kind==='config')S.config=val;else if(val)S[kind][id]=val;else delete S[kind][id];
+  if(xl)return xlPut(kind+'/'+id,val);
   if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(S));return Promise.resolve(true)}catch(e){toast('Not saved: this browser is blocking storage.');return Promise.resolve(false)}}
   const p=kind+'/'+id,data=val&&copy(val);pending[p]=(pending[p]||0)+1;
   return chain[p]=(chain[p]||Promise.resolve()).then(()=>data?DB.doc(p).set(data):DB.doc(p).delete()).then(()=>true,e=>{toast('Not saved. You may have view-only access to this register. Reload and try again.');return false}).finally(()=>pending[p]--);
@@ -138,10 +139,12 @@ function refresh(){const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.
   if($('#fq').length)fillAll();$('#nq').trigger('input');
   const n=$('.tall')[0];if(n&&pos){n.scrollLeft=pos[0];n.scrollTop=pos[1]}scrollTo(0,y)}
 $(document).on('focusout',()=>setTimeout(()=>{if(stale)refresh()},300)); // long enough for a click on a button to finish first
-window.addEventListener('storage',e=>{if(mode==='local'&&e.key===KEY){local();refresh()}}); // another tab saved: do not overwrite it with old data
+window.addEventListener('storage',e=>{if(mode==='local'&&!xl&&e.key===KEY){local();refresh()}}); // another tab saved: do not overwrite it with old data
 function offline(){$('#gatebox').html(`<h2>Shared register not reachable</h2><p>Sign in to Claude and check that this page was shared with you, then reload. You can also use the app with data kept only in this browser.</p><button class="btn btn-navy" data-act="uselocal">Use this browser only</button>`)}
 async function boot(){
-  if(!(window.claude&&claude.use)){mode='local';local();start();return}
+  if(!(window.claude&&claude.use)){mode='local';
+    try{if(!await xlOpen())local()}catch(e){console.error(e);$('#gatebox').html(`<h2>The Excel database cannot be read</h2><p>Open ${XF} in the project folder and check it, or replace it with a copy from the excel-backup folder. Then reload this page. Nothing has been changed.</p>`);return}
+    start();return}
   const t=new Promise(r=>setTimeout(()=>r(null),12000));
   try{DB=await Promise.race([claude.use('db'),t])}catch(e){DB=null}
   if(!DB){offline();return}
@@ -166,7 +169,7 @@ function drawGate(msg=''){
   <label class="form-label" for="gpw">Password</label><input class="form-control mb-3" type="password" id="gpw" required minlength="8" autocomplete="${reg?'new-password':'current-password'}">
   ${reg?'<label class="form-label" for="gp2">Type the password again</label><input class="form-control mb-2" type="password" id="gp2" required autocomplete="new-password"><p class="small-note">At least 8 characters. Do not reuse your email or college password.</p>':''}
   <button class="btn btn-gold w-100 mt-2">${reg?'Register':'Log in'}</button><p id="gmsg" class="mt-3 fw-bold" role="alert">${esc(msg)}</p></form>
-  <p class="small-note">${mode==='shared'?'Data is saved in the shared register.':'Data is saved in this browser on this computer only.'}</p>`);
+  <p class="small-note">${mode==='shared'?'Data is saved in the shared register.':xl?`Data is saved in the Excel file ${XF}.`:'Data is saved in this browser on this computer only.'}</p>`);
   lockScene();
 }
 $(document).on('click','[data-gate]',function(){gate=this.dataset.gate;drawGate()});
@@ -220,7 +223,7 @@ function over(){
   $('#view').html(`<h1>${tot?`${pct}% of marks are in`:'No student lists uploaded yet'}</h1><p>${tot} students across ${STAFF.filter(i=>cls(i).students.length).length} of 5 classes. Each block rises as marks are entered; gold is in progress, green is complete. Drag to turn it.</p>
   <div id="map" role="img" aria-label="3D map of marks uploaded by each faculty member. The table below gives the same figures."></div>
   <div class="table-responsive mt-4"><table class="table"><thead><tr><th>Faculty</th><th class="num">Students</th>${TESTS.map(t=>`<th class="num">${t}</th>`).join('')}</tr></thead><tbody>${STAFF.map(id=>{const c=cls(id),n=c.students.length;return `<tr><td>${esc(nm(id))}${c.section?`<br><span class="small-note">${esc(c.section)}</span>`:''}</td><td class="num">${n}</td>${TESTS.map((_,k)=>`<td class="num">${n?filled(c,k)+'/'+n:'–'}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
-  <h2 class="mt-4">Excel database</h2><p>One workbook with every student, mark and course setting. Mini projects are included; passwords and the General pages are not.</p><div class="acts"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button><button class="btn btn-navy" data-act="backup">Download database (.xlsx)</button>${manages()?'<button class="btn btn-line" data-up="restore">Restore from database file</button>':''}</div><div class="mt-3">${rep()}</div>`);
+  <h2 class="mt-4">Excel database</h2>${xl?`<p><strong>Every change is saved in ${XF}</strong> in the project folder. You can also change that file in Excel: save it and close it, and this page shows the new data.</p>`:''}<p>The download is one workbook with every student, mark and course setting. Mini projects are included; passwords and the General pages are not.</p><div class="acts"><button class="btn btn-gold" data-act="staffMarks">Download consolidated marks list (.xlsx)</button><button class="btn btn-navy" data-act="backup">Download database (.xlsx)</button>${manages()?'<button class="btn btn-line" data-up="restore">Restore from database file</button>':''}</div><div class="mt-3">${rep()}</div>`);
   mapScene();
 }
 function verify(){
@@ -526,7 +529,7 @@ const SIZE=3,REV=['Review 1','Review 2','Final review'];let pCls=null; // batch:
 const proj=id=>S.projects[id]?.batches||[];
 const batched=B=>new Set(B.flatMap(b=>b.s.map(x=>rk(x.r))));
 const nextNo=B=>Math.max(0,...B.map(b=>parseInt(b.no)||0))+1;
-const revMark=v=>{if(!has(v)||String(v).trim()==='')return null;if(/^(ab|a|absent)$/i.test(String(v).trim()))return 'AB';const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=S.config.projMax?n:undefined};
+const revMark=(v,max=S.config.projMax)=>{if(!has(v)||String(v).trim()==='')return null;if(/^(ab|a|absent)$/i.test(String(v).trim()))return 'AB';const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=max?n:undefined};
 const revAvg=v=>v.every(has)?r1(v.reduce((a,x)=>a+val(x),0)/v.length):null;
 const putProj=B=>put('projects',wid(),{batches:B,by:me,on:new Date().toISOString()});
 function setProj(B,msg,undo=true){const who=me,id=wid(),old=copy(S.projects[id]||null),p=putProj(B),on=S.projects[id].on;draw();if(msg)saved(p,msg,undo?()=>{if(me===who){if(S.projects[id]?.on!==on){toast('These batches were changed by someone else since, so this was not undone.');return}put('projects',id,old);report='';draw()}}:null);return p}
@@ -565,7 +568,7 @@ function autoBatch(){
 const PH=['Batch','Register No','Student Name','Project Title','Problem Statement',...REV];
 const projRows=id=>{const by=new Map(cls(id).students.map(s=>[rk(s.r),s.n]));return proj(id).flatMap(b=>(b.s.length?b.s:[null]).map((x,i)=>[b.no,x?x.r:'',x?by.get(rk(x.r))||'':'',i?'':b.t,i?'':b.p,...(x?x.v.map(v=>v??''):['','',''])]))};
 /* rows of a sheet to batches; old keeps marks and text that the sheet leaves blank */
-function readBatches(h,body,old,known){
+function readBatches(h,body,old,known,max){
   const at=f=>h.findIndex(v=>f(norm(v))),c={b:at(k=>/^(batch|team|group)/.test(k)),r:h.findIndex(isReg),t:at(k=>/title/.test(k)),p:at(k=>/problem|statement|abstract/.test(k)&&!/title/.test(k)),v:[at(k=>/^(review1|firstreview|reviewi$)/.test(k)),at(k=>/^(review2|secondreview|reviewii$)/.test(k)),at(k=>/^(final|review3|thirdreview|reviewiii$)/.test(k))]};
   const B=copy(old),key=v=>norm(String(v).replace(/^(batch|team|group)\s*(no\.?)?/i,''))||norm(v),was=new Map(old.flatMap(b=>b.s.map(x=>[rk(x.r),x.v]))),seen=new Set(),fresh=new Set(),unk=[],dup=[],bad=[];let cur=null;
   for(const r of body){
@@ -575,7 +578,7 @@ function readBatches(h,body,old,known){
     if(g(c.t))cur.t=g(c.t).slice(0,200);if(g(c.p))cur.p=g(c.p).slice(0,4000);
     const reg=g(c.r),k=rk(reg);if(!reg)continue;
     if(known&&!known.has(k)){unk.push(reg);continue}if(seen.has(k)){dup.push(reg);continue}seen.add(k);
-    const v=[...(was.get(k)||[null,null,null])];c.v.forEach((i,n)=>{if(i<0)return;const m=revMark(r[i]);if(m===undefined)bad.push(`${reg} ${REV[n]} = ${r[i]}`);else if(m!==null)v[n]=m});
+    const v=[...(was.get(k)||[null,null,null])];c.v.forEach((i,n)=>{if(i<0)return;const m=revMark(r[i],max);if(m===undefined)bad.push(`${reg} ${REV[n]} = ${r[i]}`);else if(m!==null)v[n]=m});
     cur.s.push({r:known?known.get(k):reg,v});
   }
   B.forEach(b=>{if(!fresh.has(b))b.s=b.s.filter(x=>!seen.has(rk(x.r)))}); // a student moved to another batch
@@ -587,6 +590,79 @@ function inProject(wb){
     if(!g.n){report=('The heading row was found but there are no batches under it.\n'+report).trim();draw();return}
     setProj(g.B,`${g.n} batches uploaded.`);return}
   report='No batches found. The heading row needs Batch, and Register No, Project Title or Problem Statement.';draw();
+}
+
+/* ---------- Excel database: the local server keeps everything in one workbook ---------- */
+const XF='AD23631_database.xlsx',XW=KEY+'-waiting';      // XW: changes not yet in the workbook, kept in case the page is closed
+let xl=false,xtag='none',xwb=null,xrun=null,dirty={};
+const yes=v=>v===false?'no':'yes',noted=[['syllabus','general'],['plan','general'],['material','general'],...STAFF.flatMap(i=>[['class:'+i,'classes'],['projects:'+i,'projects']])];
+function toBook(){
+  const wb=xwb||XLSX.utils.book_new(),c=S.config,g=S.general,put1=(n,rows)=>{const ws=XLSX.utils.aoa_to_sheet(rows.map(r=>r.map(v=>v??'')));ws['!cols']=rows[0].map((h,i)=>({wch:Math.min(40,Math.max(9,...rows.map(r=>String(r[i]??'').length+2)))}));if(wb.Sheets[n])wb.Sheets[n]=ws;else XLSX.utils.book_append_sheet(wb,ws,n)};
+  put1('Faculty',[['id','Faculty','Section','Students'],...STAFF.map(i=>[i,nm(i),cls(i).section,cls(i).students.length])]);
+  put1('Marks',[['id','Faculty','Register No','Student Name',...TESTS,...HT],...STAFF.flatMap(i=>cls(i).students.map(s=>[i,nm(i),s.r,s.n,...s.m,...totals(s.m)]))]);
+  put1('Projects',[['id','Faculty',...PH],...STAFF.flatMap(i=>projRows(i).map(r=>[i,nm(i),...r]))]);
+  put1('Settings',[[...XNUM,'hod','admin',...GEN.flatMap(([k])=>['show '+k,'edit '+k])],[...XNUM.map(k=>c[k]),c.hod,c.admin,...GEN.flatMap(([k])=>[yes((c.general||{})[k]),yes((c.edit||{})[k])])]]);
+  const y=g.syllabus||{};
+  put1('Syllabus',[['Part','Title','Hours','Text'],...UNITS.map((u,i)=>[u,y.units?.[i]?.t,y.units?.[i]?.h,y.units?.[i]?.x]),...XSYL.map(([k,l])=>[l,'','',y[k]])]);
+  put1('Lesson plan',[['Date','Unit','Topic','Hours','Method'],...plan().rows.map(r=>[r.d,r.u,r.t,r.h,r.m])]);
+  put1('Notes',[['id','Unit','Topic',...NOTE.map(n=>n[1]),'File name','File id','Changed by','Changed on','Added on'],...noteList().map(n=>[n.id,n.u,n.t,...NOTE.map(([k])=>n[k]),n.file?.name,n.file?.asset,n.by,n.on,n.at])]);
+  put1('Subject content',[['id','Unit','Title','Web link','File name','File id','Added by'],...mats().items.map(x=>[x.id,x.u,x.t,x.url,x.name,x.asset,x.by])]);
+  put1('Changes',[['Page','Changed by','Changed on','File name','File id'],...noted.map(([p,k])=>{const d=S[k][p.split(':')[1]||p];return d&&[p,d.by,d.on,d.file?.name,d.file?.asset]}).filter(Boolean)]);
+  put1('Logins',[['id','Name','Verified','Registered on','salt','hash'],...ACCOUNTS.filter(i=>S.accounts[i]).map(i=>{const a=S.accounts[i];return[i,nm(i),yes(a.verified),a.at,a.salt,a.hash]})]);
+  return wb;
+}
+const XNUM=['catMax','quizMax','catW','quizW','passPct','projMax'],XSYL=[['objectives','Course objectives'],['labs','List of experiments'],['outcomes','Course outcomes'],['books','Text books and references']];
+function fromBook(wb){ // the workbook as register data; throws when it is not a register workbook
+  const sh=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[],t=v=>String(v??'').trim(),day=v=>{if(typeof v!=='number'||v<20000)return t(v);const d=XLSX.SSF.parse_date_code(v),z=n=>String(n).padStart(2,'0');return `${z(d.d)}-${z(d.m)}-${d.y}`};
+  const z=sh('Settings')[0],f=sh('Faculty');if(!wb.Sheets.Marks||!z||!f.length)throw Error('format');
+  const D={config:{...DEFAULTS,names:[...DEFAULTS.names],general:{},edit:{}},accounts:{},classes:{},general:{},notes:{},projects:{}},c=D.config,bad=[],no=v=>/^(no|false|0)$/i.test(t(v));
+  XNUM.forEach(k=>{if(+z[k]>0)c[k]=+z[k]});if(!(c.catW<100))c.catW=DEFAULTS.catW;c.quizW=100-c.catW;for(const k in OFFICE)if(t(z[k]))c[k]=t(z[k]);
+  GEN.forEach(([k])=>{if(no(z['show '+k]))c.general[k]=false;if(no(z['edit '+k]))c.edit[k]=false});
+  f.forEach(r=>{const i=STAFF.indexOf(r.id);if(i<0)return;if(t(r.Faculty))c.names[i]=t(r.Faculty);if(t(r.Section))D.classes[r.id]={section:t(r.Section),students:[]}});
+  const who=r=>STAFF.includes(t(r.id))?t(r.id):STAFF[c.names.indexOf(t(r.Faculty))]; // a row typed in Excel may have the name only
+  sh('Marks').forEach((r,n)=>{const id=who(r),reg=t(r['Register No']);if(!reg&&!t(r['Student Name']))return;if(!id||!reg){bad.push(`Marks row ${n+2}`);return}
+    (D.classes[id]=D.classes[id]||{section:'',students:[]}).students.push({r:reg,n:t(r['Student Name']),m:TESTS.map((k,i)=>{const v=parseMark(r[k],i,c);if(v===undefined)bad.push(`${reg} ${k} = ${r[k]}`);return v??null})})});
+  const pj=sh('Projects');STAFF.forEach(id=>{const rows=pj.filter(r=>who(r)===id);if(!rows.length)return;const B=readBatches(PH,rows.map(r=>PH.map(k=>r[k])),[],null,c.projMax).B;
+    B.forEach(b=>{const o=proj(id).find(x=>x.no===b.no);if(o)b.id=o.id});D.projects[id]={batches:B}}); // same id as before, so a batch being edited stays the same batch
+  const y=sh('Syllabus'),part=p=>y.find(r=>t(r.Part)===p)||{},s={units:UNITS.map(u=>({t:t(part(u).Title),h:t(part(u).Hours),x:t(part(u).Text)}))};XSYL.forEach(([k,l])=>s[k]=t(part(l).Text));
+  if(s.units.some(u=>u.t||u.h||u.x)||XSYL.some(([k])=>s[k]))D.general.syllabus=s;
+  const rows=sh('Lesson plan').filter(r=>t(r.Topic)).map(r=>({d:day(r.Date),u:t(r.Unit),t:t(r.Topic),h:t(r.Hours),m:t(r.Method)}));if(rows.length)D.general.plan={rows};
+  const file=r=>t(r['File id'])?{file:{asset:t(r['File id']),name:t(r['File name'])}}:{},on=(k,v)=>t(v)?{[k]:t(v)}:{};
+  sh('Notes').filter(r=>t(r.Topic)).forEach(r=>{const n={t:t(r.Topic),u:t(r.Unit),...Object.fromEntries(NOTE.map(([k,l])=>[k,t(r[l])])),...file(r),...on('by',r['Changed by']),...on('on',r['Changed on']),...on('at',r['Added on'])};D.notes[/^[\w-]+$/.test(t(r.id))?t(r.id):noteFor(n)||newId()]=n});
+  const items=sh('Subject content').filter(r=>t(r.Title)).map(r=>({id:t(r.id)||mats().items.find(x=>x.t===t(r.Title))?.id||newId(),t:t(r.Title),u:t(r.Unit),...(t(r['Web link'])?{url:t(r['Web link'])}:{}),...(t(r['File id'])?{asset:t(r['File id']),name:t(r['File name'])}:{}),...on('by',r['Added by'])}));if(items.length)D.general.material={items};
+  const info=sh('Changes');noted.forEach(([p,k])=>{const r=info.find(x=>t(x.Page)===p),id=p.split(':')[1]||p;if(!r)return;const base={syllabus:s,plan:{rows:[]},material:{items:[]}}[p]||(k==='classes'?{section:'',students:[]}:{batches:[]});D[k][id]={...(D[k][id]||base),...file(r),...on('by',r['Changed by']),...on('on',r['Changed on'])}});
+  sh('Logins').forEach(r=>{if(ACCOUNTS.includes(r.id)&&t(r.salt)&&t(r.hash))D.accounts[r.id]={salt:t(r.salt),hash:t(r.hash),verified:!no(r.Verified)&&!!t(r.Verified),at:t(r['Registered on'])}});
+  return{D,bad};
+}
+const again=()=>{for(const p in dirty){const i=p.indexOf('/'),k=p.slice(0,i),id=p.slice(i+1);if(k==='config')S.config=copy(dirty[p]);else if(dirty[p])S[k][id]=copy(dirty[p]);else delete S[k][id]}};
+const keepW=()=>{try{Object.keys(dirty).length?localStorage.setItem(XW,JSON.stringify(dirty)):localStorage.removeItem(XW)}catch(e){}};
+async function xlLoad(idle){ // true when newer data was read; idle: give way to a save that started meanwhile
+  const r=await fetch('/db',{headers:{'X-Register':'1','X-Have':xtag},cache:'no-store'});if(r.status===404||r.status===403)return null;if(!r.ok)throw Error('read');
+  const tag=r.headers.get('X-Tag');if(r.status===204){if(!tag){xtag='none';xwb=null}return false}
+  const wb=XLSX.read(await r.arrayBuffer(),{type:'array'});if(idle&&xrun)return false;
+  const{D,bad}=fromBook(wb);xwb=wb;xtag=tag;Object.assign(S,D);again();if(bad.length)toast(('These entries in the Excel file are not valid and were left out: '+bad.slice(0,6).join(', ')+(bad.length>6?` and ${bad.length-6} more`:'')));return true;
+}
+async function xlSave(){
+  let told=false;const wait=m=>{if(!told){told=true;toast(m)}return new Promise(r=>setTimeout(r,3000))};
+  while(Object.keys(dirty).length){
+    const sent=copy(dirty),data=XLSX.write(toBook(),{type:'array',bookType:'xlsx',compression:true});let r=null;
+    try{r=await fetch('/db',{method:'POST',headers:{'X-Register':'1','If-Match':xtag},body:data})}catch(e){}
+    if(r?.ok){xtag=r.headers.get('X-Tag');for(const p in sent)if(JSON.stringify(sent[p])===JSON.stringify(dirty[p]))delete dirty[p];keepW()}
+    else if(r?.status===412){try{if(await xlLoad())refresh();else if(xtag!=='none')await wait('The Excel file is being changed. Trying again.')}catch(e){await wait(`${XF} cannot be read. Your change is kept here and will be saved when the file is put right.`)}}
+    else await wait(r?.status===423?`Not saved yet: ${XF} is open in Excel. Close it there and this change is saved by itself.`:`Not saved yet: the local server is not answering. Start it again and this change is saved by itself.`);
+  }
+  return true;
+}
+function xlPut(p,v){dirty[p]=v?copy(v):null;keepW();return xrun=xrun||xlSave().catch(e=>{console.error(e);toast('Not saved: the Excel file could not be made.');return false}).finally(()=>xrun=null)}
+async function xlOpen(){ // false when this page did not come from the local server
+  if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return false;
+  try{dirty=JSON.parse(localStorage.getItem(XW)||'{}')}catch(e){}
+  const got=await xlLoad();if(got===null){dirty={};return false}
+  xl=true;const old=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}})(),empty=!['accounts','classes','general','notes','projects'].some(k=>Object.keys(S[k]).length);
+  if(empty){if(Object.keys(old.accounts||{}).length||Object.keys(old.general||{}).length){local();for(const k of['accounts','classes','general','notes','projects'])for(const id in S[k])xlPut(k+'/'+id,S[k][id])}xlPut('config/course',S.config)} // first time: bring in what this browser had
+  else if(Object.keys(dirty).length)xlPut(...Object.entries(dirty)[0]);
+  setInterval(async()=>{if(xrun||document.hidden)return;try{if(await xlLoad(true))refresh()}catch(e){if(e.message!=='read'&&!(e instanceof TypeError)&&!xlOpen.bad){xlOpen.bad=1;toast(`${XF} was changed and cannot be read. Put the file right in Excel.`)}}},4000); // changes made in Excel or another window
+  return true;
 }
 
 /* ---------- Excel in ---------- */
